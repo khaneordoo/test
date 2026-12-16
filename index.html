@@ -450,8 +450,10 @@ select option{background:#FFFFFF;color:#0F172A}
 [data-theme="dark"] .hl-chip{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
 .hl-chip.special{background:rgba(22,164,90,.16);color:#15803D;border-color:rgba(22,164,90,.34)}
 [data-theme="dark"] .hl-chip.special{color:#4ADE80}
-.hl-chip.more{background:rgba(8,168,223,.14);color:#0369A1;border-color:rgba(8,168,223,.30)}
+.hl-chip.more{background:rgba(8,168,223,.14);color:#0369A1;border-color:rgba(8,168,223,.30);cursor:pointer;font-family:inherit;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+.hl-chip.more:hover{background:#08A8DF;color:#FFFFFF;border-color:#08A8DF;transform:translateY(-1px)}
 [data-theme="dark"] .hl-chip.more{color:#38BDF8}
+[data-theme="dark"] .hl-chip.more:hover{background:#08A8DF;color:#FFFFFF;border-color:#08A8DF}
 
 .card-address{
   display:flex;align-items:flex-start;gap:9px;
@@ -1873,7 +1875,7 @@ function cardHighlights(c){
   });
   const rest = Math.max(0, c.inventory.length - picked.length);
   return picked.map(x => `<span class="hl-chip ${x.special ? "special" : ""}">${esc(x.name)}</span>`).join("") +
-    (rest ? `<span class="hl-chip more">+${fa(rest)} مورد دیگر</span>` : "");
+    (rest ? `<button type="button" class="hl-chip more" onclick="event.stopPropagation();openCenter('${c.id}')" title="مشاهده همه امکانات در پروفایل مرکز">+${fa(rest)} مورد دیگر</button>` : "");
 }
 
 function centerCardHTML(c){
