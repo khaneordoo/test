@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#EF2935">
-<title>خانه اردو (وی ۱۷) | سامانه جامع معرفی مراکز اردویی تهران</title>
+<title>خانه اردو | سامانه جامع معرفی مراکز اردویی تهران</title>
 <meta name="description" content="جست‌وجو، نقشه، تماس مستقیم و مقایسه ۱۲ مرکز اردویی خانه اردو در تهران.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='15' rx='3' fill='%23EF2935'/%3E%3Crect x='17' width='15' height='15' rx='3' fill='%23F39200'/%3E%3Crect y='17' width='15' height='15' rx='3' fill='%2308A8DF'/%3E%3Crect x='17' y='17' width='15' height='15' rx='3' fill='%2316A45A'/%3E%3C/svg%3E">
 <script>
@@ -284,7 +284,7 @@ main{max-width:1280px;margin:22px auto 0;padding:0 20px}
 .eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-green);box-shadow:0 0 0 4px rgba(22,164,90,.24)}
 
 .welcome-card h1{
-  margin:0 0 10px;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.4;letter-spacing:-.4px;
+  margin:0 0 18px;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;line-height:1.4;letter-spacing:-.4px;
 }
 .welcome-card h1 .accent{
   background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -567,6 +567,43 @@ select option{background:#FFFFFF;color:#0F172A}
 }
 
 /* MAP TAB */
+/* DISTINCT HOME SECTION BOXES */
+.home-section-box{
+  position:relative;overflow:hidden;
+  background:var(--glass);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1.5px solid var(--glass-border);
+  border-radius:var(--radius-xl);
+  padding:26px 28px;
+  box-shadow:var(--shadow-md),var(--glass-spec);
+  margin-top:28px;
+}
+.home-section-box::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;opacity:.92;pointer-events:none;
+}
+.home-section-box.box-map{
+  background:linear-gradient(155deg,rgba(240,249,255,.78),rgba(255,255,255,.64));
+}
+[data-theme="dark"] .home-section-box.box-map{
+  background:linear-gradient(155deg,rgba(14,32,54,.76),rgba(18,28,46,.66));
+}
+.home-section-box.box-map::before{
+  background:linear-gradient(90deg,#08A8DF,#38BDF8,#16A45A);
+}
+.home-section-box.box-featured{
+  background:linear-gradient(155deg,rgba(255,248,238,.76),rgba(255,255,255,.66));
+}
+[data-theme="dark"] .home-section-box.box-featured{
+  background:linear-gradient(155deg,rgba(36,28,22,.72),rgba(18,28,46,.66));
+}
+.home-section-box.box-featured::before{
+  background:linear-gradient(90deg,#EF2935,#F39200,#FBBF24);
+}
+.section-title-row{display:flex;align-items:center;gap:10px}
+.section-accent-bar{width:5px;height:24px;border-radius:99px;flex:none}
+.box-map .section-accent-bar{background:linear-gradient(180deg,#08A8DF,#16A45A)}
+.box-featured .section-accent-bar{background:linear-gradient(180deg,#EF2935,#F39200)}
+
 .section-header{
   display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
   margin-bottom:18px;
@@ -654,6 +691,7 @@ select option{background:#FFFFFF;color:#0F172A}
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .map-hud-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-mobile-nav{display:none;align-items:center;gap:6px}
 .map-hud-btn{
   border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--ink-2);
   border-radius:999px;padding:6px 14px;min-height:36px;font-size:.82rem;font-weight:800;
@@ -994,68 +1032,115 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* RESPONSIVE (DESKTOP / TABLET / MOBILE) */
+/* RESPONSIVE (LAPTOP / TABLET / MOBILE) */
 @media(max-width:1180px){
   .topbar-inner{padding:8px 14px;gap:10px}
   .nav button{padding:8px 13px;font-size:.86rem}
-  .map-shell{grid-template-columns:minmax(0,1.22fr) 345px;gap:14px}
+  .map-shell{grid-template-columns:minmax(0,1.28fr) 345px;gap:14px}
 }
 @media(max-width:980px){
+  /* TABLET */
+  .topbar{top:8px;padding:0 12px}
+  .topbar-inner{padding:8px 14px;gap:10px}
+  .brand-copy span{display:none}
   .hero-top-grid{grid-template-columns:1fr;gap:16px;margin-bottom:0}
   .hero-visual{display:none}
   .hero-quickbar{max-width:100%}
-  .search-row{grid-template-columns:1fr 1fr}
+  .search-row{grid-template-columns:1fr 1fr;gap:10px}
   .search-row .field-box:first-child{grid-column:1/-1}
-  .map-shell,.detail-layout{grid-template-columns:1fr}
-  .map-side-inner{position:static;inset:auto}
-  .map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}
+  .map-shell,.detail-layout{grid-template-columns:1fr;gap:14px}
+  .map-selected{padding:18px}
   .contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:740px){
+  /* MOBILE */
   :root,[data-theme="dark"]{--blur:blur(10px) saturate(140%);--blur-sm:blur(8px) saturate(130%)}
-  body,[data-theme="dark"] body{background-attachment:scroll;padding-bottom:92px}
-  .topbar{top:6px;padding:0 10px;margin-top:10px}
-  .topbar-inner{padding:8px 10px;border-radius:22px;gap:8px}
-  .brand img{height:32px}
-  .brand-logo-wrap{padding:4px 9px}
-  .brand-copy strong{font-size:.92rem}
+  body,[data-theme="dark"] body{background-attachment:scroll;padding-bottom:84px}
+  .topbar{position:relative;top:0;padding:0 10px;margin-top:8px}
+  .topbar-inner{padding:8px 10px;border-radius:20px;gap:7px}
+  .brand{gap:8px}
+  .brand img{height:28px}
+  .brand-logo-wrap{padding:3px 8px}
+  .brand-copy strong{font-size:.86rem}
   .brand-copy span{display:none}
-  .nav{order:3;width:100%;justify-content:space-between;gap:3px;padding:3px}
-  .nav button{flex:1;justify-content:center;padding:7px 4px;font-size:.82rem;min-height:38px;gap:4px}
-  main{padding:0 12px;margin-top:14px}
-  .welcome-card{padding:18px 16px;border-radius:22px;margin-bottom:18px}
-  .welcome-card h1{font-size:1.42rem}
-  .hero-lead{font-size:.88rem;margin-bottom:14px}
-  .hero-quickbar{flex-direction:column;align-items:stretch;gap:8px;padding:10px;border-radius:18px}
+  #themeBtn{min-height:34px;padding:5px 11px;font-size:.78rem;gap:5px}
+  #themeBtn svg{width:15px;height:15px}
+  .nav{order:3;width:100%;justify-content:space-between;gap:2px;padding:3px}
+  .nav button{flex:1;justify-content:center;padding:6px 4px;font-size:.8rem;min-height:36px;gap:4px}
+  main{padding:0 10px;margin-top:12px}
+  .welcome-card{padding:16px 14px;border-radius:20px;margin-bottom:16px}
+  .home-section-box{padding:16px 12px;border-radius:20px;margin-top:18px}
+  .welcome-card h1{font-size:1.32rem;margin-bottom:8px}
+  .hero-lead{font-size:.85rem;margin-bottom:12px;line-height:1.7}
+  .hero-quickbar{flex-direction:column;align-items:stretch;gap:8px;padding:8px;border-radius:16px}
   .hero-divider{display:none}
-  .hero-stat-pill{justify-content:center}
-  .section-header{margin-bottom:12px}
-  .section-header h2{font-size:1.22rem}
-  .section-header p{font-size:.86rem}
-  .map-stage,.map-side{padding:12px;border-radius:20px}
-  .map-list{grid-template-columns:1fr;max-height:230px}
-  .grid{grid-template-columns:1fr;gap:14px}
-  .center-card{padding:16px;border-radius:20px;gap:11px}
-  .card-title{font-size:1.12rem}
-  .card-footer{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-stat-pill{justify-content:center;padding:5px 10px}
+  .hero-select-clean{min-height:40px}
+  .hero-select-clean select{min-height:38px;font-size:.86rem}
+
+  /* MOBILE FILTER BAR: 2-col selects + 1-row horizontal swipeable chips */
+  .filter-card{padding:12px;border-radius:18px;margin-bottom:14px}
+  .search-row{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .search-row .field-box:first-child{grid-column:1/-1}
+  .field-box{min-height:44px;padding:0 12px;border-radius:14px}
+  .field-box input,.field-box select{min-height:42px;font-size:.84rem}
+  .field-box.select-box select{min-height:42px;padding:8px 32px 8px 26px;font-size:.8rem}
+  .field-box.select-box svg{inset-inline-start:10px;width:16px;height:16px}
+  .field-box.select-box::after{inset-inline-end:11px;width:7px;height:7px}
+  .quick-filters-label{font-size:.8rem;margin-bottom:8px}
+  .quick-filters{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;gap:7px;padding:2px 2px 6px;margin:0 -2px;
+  }
+  .quick-filters::-webkit-scrollbar{display:none}
+  .qchip{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:6px 13px;font-size:.82rem}
+
+  /* MOBILE 3D MAP: taller, larger touch pins, prev/next buttons */
+  .section-header{margin-bottom:10px;gap:8px}
+  .section-header h2{font-size:1.18rem}
+  .section-header p{font-size:.83rem}
+  .map-stage,.map-side{padding:10px;border-radius:18px;gap:10px}
+  #allCentersMap{border-radius:14px}
+  #allCentersMap.is-3d svg{transform:rotateX(8deg) scale(1.01)}
+  .marker-halo{r:23}
+  .marker-core{r:17}
+  .marker-region{font-size:15px}
+  .map-hud{gap:8px}
+  .map-hud-btns{width:100%;justify-content:space-between}
+  .map-mobile-nav{display:inline-flex}
+  .map-hud-btn{min-height:34px;padding:5px 11px;font-size:.78rem}
+  .map-legend{font-size:.75rem;gap:10px;width:100%;justify-content:center}
+  .map-selected{padding:14px;border-radius:16px;gap:10px}
+  .map-selected strong{font-size:1.02rem}
+  .map-selected-addr{padding:8px 10px;font-size:.8rem}
+  .map-route-section{padding:9px}
+  .map-route-grid{gap:6px}
+  .map-route-grid .btn{font-size:.77rem;min-height:36px;padding:5px 4px}
+  .map-main-grid{grid-template-columns:1fr 1fr;gap:7px}
+  .map-main-grid .btn{font-size:.82rem;min-height:40px;padding:7px 8px}
+
+  /* MOBILE CARDS & DETAIL */
+  .grid{grid-template-columns:1fr;gap:12px}
+  .center-card{padding:15px;border-radius:18px;gap:10px}
+  .card-title{font-size:1.08rem}
+  .card-summary{font-size:.86rem}
+  .hl-chip{font-size:.76rem;padding:3px 9px}
+  .card-address{padding:8px 10px;font-size:.81rem}
+  .card-footer{flex-direction:column;align-items:stretch;gap:9px}
   .phone-inline{justify-content:space-between;width:100%}
   .card-footer .btn{width:100%}
-  .btn-all-centers{width:100%;min-width:0;padding:13px 20px;font-size:1rem}
-  .filter-card{padding:14px;border-radius:20px}
-  .search-row{grid-template-columns:1fr;gap:10px}
-  .qchip{min-height:38px;padding:6px 13px;font-size:.82rem}
-  .detail-hero,.panel{padding:16px;border-radius:20px}
+  .btn-all-centers{width:100%;min-width:0;min-height:50px;padding:12px 18px;font-size:.96rem}
+  .detail-hero,.panel{padding:14px;border-radius:18px}
   .amenities-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .amenity-tile{padding:9px 10px;gap:8px}
-  .amenity-ico{width:34px;height:34px}
-  .amenity-name{font-size:.82rem}
-  .compare-dock{border-radius:20px;width:calc(100% - 20px);justify-content:space-between;padding:10px 14px;gap:8px}
-  .footer{margin-top:34px;padding:20px 14px 28px}
+  .amenity-tile{padding:8px 9px;gap:8px}
+  .amenity-ico{width:32px;height:32px}
+  .amenity-name{font-size:.8rem}
+  .compare-dock{border-radius:18px;width:calc(100% - 16px);justify-content:space-between;padding:9px 12px;gap:8px;bottom:10px}
+  .footer{margin-top:28px;padding:18px 12px 24px;font-size:.82rem}
   .footer-inner{justify-content:center;text-align:center}
 }
-@media(max-width:440px){
-  .nav button{font-size:.76rem;padding:6px 2px}
-  .map-route-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+@media(max-width:380px){
+  .nav button{font-size:.74rem;padding:6px 2px}
   .map-main-grid{grid-template-columns:1fr}
   .amenities-grid{grid-template-columns:1fr}
 }
@@ -1161,7 +1246,6 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
       <div class="hero-top-grid">
         <div>
           <h1>برای هر تجربه، یک <span class="accent">مقصد اردویی</span> مناسب پیدا کنید.</h1>
-          <p class="hero-lead">بانک جامع ظرفیت‌ها، امکانات تفریحی و مهارتی، نقشه مناطق ۲۲گانه تهران، اطلاعات هماهنگی و امکان مقایسه هم‌زمان مراکز اردویی خانه اردو.</p>
           <div class="hero-quickbar">
             <div class="hero-stat-pill">
               <div class="hero-stat-num" id="statCenters">۱۲</div>
@@ -1258,11 +1342,11 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
     </div>
 
     <!-- INTERACTIVE MAP ON HOME -->
-    <section id="allMapSection" style="margin-top:26px">
+    <section id="allMapSection" class="home-section-box box-map">
       <div class="section-header">
-        <div>
+        <div class="section-title-row">
+          <span class="section-accent-bar" aria-hidden="true"></span>
           <h2>نقشه تعاملی مراکز در تهران</h2>
-          <p>روی نشانگر هر منطقه در نقشه کلیک کنید تا نشانی، مسیریابی و اطلاعات تماس مرکز را ببینید.</p>
         </div>
         <div id="mapFilterResetWrap" class="hide">
           <button class="btn btn-soft btn-sm" onclick="clearMapSubset()">حذف فیلتر نقشه و نمایش همه مراکز</button>
@@ -1275,6 +1359,10 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
           <div class="map-hud">
             <div class="map-hud-btns">
               <button type="button" id="map3dBtn" class="map-hud-btn active" onclick="toggleMap3D()">نمای سه‌بعدی</button>
+              <div class="map-mobile-nav">
+                <button type="button" class="map-hud-btn" onclick="stepMapCenter(-1)" aria-label="مرکز قبلی">‹ قبلی</button>
+                <button type="button" class="map-hud-btn" onclick="stepMapCenter(1)" aria-label="مرکز بعدی">بعدی ›</button>
+              </div>
             </div>
             <div class="map-legend">
               <span class="map-legend-item"><span class="legend-swatch has-camp"></span>دارای اردوگاه</span>
@@ -1290,11 +1378,11 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
     </section>
 
     <!-- 4 FEATURED CENTERS -->
-    <section id="homeFeaturedSection" style="margin-top:34px">
+    <section id="homeFeaturedSection" class="home-section-box box-featured">
       <div class="section-header">
-        <div>
+        <div class="section-title-row">
+          <span class="section-accent-bar" aria-hidden="true"></span>
           <h2>معرفی مراکز اردویی شاخص</h2>
-          <p>چهار مجموعه اصلی و پرمخاطب خانه اردو؛ برای دیدن امکانات کامل هر مرکز روی کارت آن بزنید.</p>
         </div>
       </div>
 
@@ -1318,7 +1406,6 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
           اردوی مناسب گروه من
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
         </button>
-    
       </div>
     </div>
 
@@ -1360,6 +1447,9 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
     </div>
 
     <div id="centersGrid" class="grid"></div>
+    <div class="home-all-wrap">
+      <button class="btn btn-soft btn-lg" onclick="exportAll()">دانلود / چاپ PDF کل ۱۲ مرکز</button>
+    </div>
   </section>
 
   <!-- COMPARE TAB -->
@@ -1403,16 +1493,6 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<footer class="footer">
-  <div class="footer-line"></div>
-  <div class="footer-inner">
-    <div class="footer-note">
-      <strong>خانه اردو</strong> <span class="badge badge-region" style="margin-inline:4px;font-size:.74rem;padding:2px 9px">وی ۱۷</span> | بانک معرفی، مسیریابی و مقایسه مراکز اردویی تهران — هماهنگی نهایی پیش از رزرو ضروری است.
-    </div>
-    <button id="footerExportAllBtn" class="btn btn-soft btn-sm hide" onclick="exportAll()">دانلود / چاپ PDF کل ۱۲ مرکز</button>
-  </div>
-</footer>
-
 <script>
 const CENTERS = [{"id": "eshraq", "name": "فرهنگسرای اشراق", "type": "فرهنگسرا", "address": "تهران، تهرانپارس، خیابان جشنواره", "phone": "02177324112", "manager": "آقای میرزایی", "managerPhone": "0912794492", "map": "https://maps.app.goo.gl/wBC1ixNBz2fT7aAX6", "intro": ["فرهنگسرای اشراق با باغی حدود ۸ هکتار، یکی از فضاهای متنوع برای اجرای اردوهای نوجوانان است. دسترسی به مجموعه از طریق ایستگاه متروی فرهنگسرا و پل عابر پیاده مقابل مجموعه امکان‌پذیر است. مجموعه چند ورودی و فضای پارکینگ نیز دارد.", "برنامه معمولاً از ساعت ۹ صبح در سالن باران آغاز می‌شود. پس از آشنایی شرکت‌کنندگان با روند اردو، افراد در گروه‌های رنگی سازماندهی می‌شوند و هر گروه پیکسل اختصاصی خود را دریافت می‌کند.", "فعالیت‌ها می‌تواند شامل مسابقه ادا‌بازی در فضای آلاچیق‌ها، آب‌بازی با تفنگ آب‌پاش، والیبال نشسته، صخره‌نوردی، راپل و لیزرتگ باشد. برای دختران نیز در برخی فعالیت‌ها فضای مناسب و دارای حفاظ پیش‌بینی شده است.", "یکی از بخش‌های شاخص برنامه، استعدادیابی در حوزه کتاب و معرفی و خوانش کتاب با حضور کارشناسان است. نوجوانان مستعد می‌توانند برای حضور در باشگاه کتاب‌خوانی اشراق دعوت شوند.", "پس از اقامه نماز، شرکت‌کنندگان در آماده‌سازی و پخت غذا مشارکت می‌کنند. برنامه بعدازظهر می‌تواند شامل تماشای فیلم و نقد و بررسی آن با موضوع نوجوانی و همچنین استفاده از استخر باشد.", "گفت‌وگوی نوجوانی با محور دغدغه‌های این نسل، با گردانندگی نوجوانان و همراهی یک تسهیلگر بزرگسال برگزار می‌شود. برنامه معمولاً حوالی ساعت ۱۶ با ثبت عکس یادگاری و گروهی به پایان می‌رسد."], "inventory": [{"name": "لیزرتگ", "category": "امکانات"}, {"name": "تپش", "category": "امکانات"}, {"name": "دارت", "category": "امکانات"}, {"name": "PS5", "category": "امکانات"}, {"name": "PS4", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "شوتبال", "category": "امکانات"}, {"name": "بدمینتون", "category": "امکانات"}, {"name": "استخر", "category": "ظرفیت"}, {"name": "پینت‌بال", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "کمپ چادری شبانه", "category": "اقامت و فضا"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "زمین والیبال", "category": "امکانات"}], "region": 4, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "emam", "name": "فرهنگسرای امام (ره)", "type": "فرهنگسرا", "address": "تهران، خیابان شهید باهنر، بعد از تقاطع جماران، خیابان امیر سلیمانی، فرهنگسرای امام (ره)", "phone": "02126100780", "manager": "آقای قنبری", "managerPhone": "09198134037", "map": "https://maps.app.goo.gl/pz8jb6HVgab66Udq6", "intro": ["فرهنگسرای امام (ره) در منطقه جماران و در باغی به مساحت حدود ۱۶ هزار مترمربع قرار دارد. این مجموعه در کنار برنامه‌های فرهنگی، هنری و آموزشی، جشنواره‌ها، بازارچه‌ها و همایش‌ها، ظرفیت میزبانی برنامه‌های تفریحی و اردویی گروه‌های دانش‌آموزی و دانشجویی را نیز فراهم کرده است.", "فضای باغی مجموعه و امکانات بازی و سرگرمی آن، بستری برای تجربه لحظه‌هایی پرتحرک، شاد و خاطره‌انگیز در قالب اردوهای گروهی فراهم می‌کند."], "inventory": [{"name": "تپش", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "کمپ چادری شبانه", "category": "اقامت و فضا"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "زمین والیبال", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}], "region": 1, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "salamat", "name": "فرهنگسرای سلامت", "type": "فرهنگسرا", "address": "تهران، میدان الغدیر، بلوار دلاوران، آزادگان شمالی، جنب شهروند آزادگان", "phone": "02177491491", "manager": "خانم عباسی", "managerPhone": "09125069923", "map": "https://maps.app.goo.gl/zDAFVjgNSoUwGy8RA", "intro": ["فرهنگسرای سلامت در منطقه ۴ تهران قرار دارد و اردوهای خود را با ترکیبی از برنامه‌های فرهنگی، مهارتی، ورزشی و سرگرمی برگزار می‌کند.", "این ترکیب امکان طراحی برنامه‌هایی متنوع و متناسب با گروه‌های مختلف مخاطب را فراهم می‌کند؛ جزئیات برنامه و ظرفیت هر فعالیت با هماهنگی قبلی قابل تعیین است."], "inventory": [{"name": "تپش", "category": "امکانات"}, {"name": "PS5", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}], "region": 4, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "khavaran", "name": "فرهنگسرای خاوران", "type": "فرهنگسرا", "address": "تهران، خیابان خاوران، محدوده هاشم‌آباد", "phone": "02133000033", "manager": "آقای پارسا", "managerPhone": "09190610788", "map": "https://maps.app.goo.gl/uLxXEihSxf8ytXUb9", "intro": ["فرهنگسرای خاوران از مجموعه‌های بزرگ فرهنگی تهران و نخستین مجموعه اردوگاهی سازمان است که به خوابگاه نیز مجهز شده است. باغ اردویی، محور اصلی اجرای برنامه‌های این مرکز به شمار می‌رود.", "اردو معمولاً از ساعت ۸ صبح آغاز می‌شود. پس از گروه‌بندی، گروه‌ها نام یکی از شهدا را برای خود انتخاب می‌کنند. سپس فهرست ثبت‌نام بررسی می‌شود و شرکت‌کنندگان سوره‌ای از قرآن کریم را قرائت کرده و سرود ملی را هم‌خوانی می‌کنند.", "فعالیت‌های پرتحرک مجموعه شامل تیراندازی با تفنگ بادی، تیراندازی با تیر و کمان، پرش ارتفاع، راپل، صخره‌نوردی، زیپ‌لاین، شوت دارت و کارتینگ است.", "پس از حدود ۹۰ دقیقه فعالیت، گروه‌ها برای پذیرایی و اقامه نماز گرد هم می‌آیند. سپس با همکاری مربیان و شرکت‌کنندگان، غذای جنگلی آماده می‌شود و افراد هنگام صرف ناهار درباره تجربه‌های خود گفت‌وگو می‌کنند.", "در ادامه، گروه‌ها فعالیت‌های دیگری را تجربه می‌کنند و اردو با مسابقه‌ای میان شرکت‌کنندگان به پایان می‌رسد. طبق توضیحات برنامه، گروه برنده از مشارکت در نظافت محوطه معاف می‌شود."], "inventory": [{"name": "لیزرتگ", "category": "امکانات"}, {"name": "تپش", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "دارت", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "بیگ‌بال", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "شوتبال", "category": "امکانات"}, {"name": "خوابگاه", "category": "ظرفیت"}, {"name": "موزه منافقین", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "زمین والیبال", "category": "امکانات"}], "region": 15, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "quran", "name": "فرهنگسرای قرآن", "type": "فرهنگسرا", "address": "تهران، خیابان قزوین، نرسیده به میدان شمشیری، نبش خیابان شهید کاظمی، فرهنگسرای قرآن", "phone": "02155789904", "manager": "خانم قیچی وند", "managerPhone": "09332849688", "map": "https://maps.app.goo.gl/i83tUmccniNX9chn7", "intro": ["فرهنگسرای قرآن اردوهای شاد و مفرح قرآنی را با ترکیبی از برنامه‌های فرهنگی، مهارتی، ورزشی و سرگرمی برگزار می‌کند.", "برنامه می‌تواند با افتتاحیه و فعالیت‌های فرهنگی در سالن آمفی‌تئاتر آغاز شود و در ادامه، کلاس‌های تخصصی برای توانمندسازی نوجوانان و بخش بازی و سرگرمی در سالن دوطبقه اجرا شود.", "از امکانات بازی و سرگرمی مجموعه می‌توان به بازی‌های فکری، فوتبال‌دستی، ایرهاکی، تنیس روی میز و پنج‌لاین تیراندازی اشاره کرد. گیمنت، سالن چندمنظوره، فوتسال و والیبال نیز در معرفی مجموعه ذکر شده‌اند.", "چالش آشپزی برای بخش ناهار، خوابگاه برای اردوهای شبانه، محل ثبت عکس یادگاری در گالری خانه اردو قرآن، بازی‌های محوطه باز و نمازخانه از دیگر بخش‌های معرفی‌شده این مرکز هستند."], "inventory": [{"name": "PS5", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "خوابگاه", "category": "ظرفیت"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "سالن فوتسال", "category": "امکانات"}, {"name": "زمین والیبال", "category": "امکانات"}], "region": 10, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "chitgar", "name": "اردوگاه چیتگر", "type": "اردوگاه", "address": "تهران، بزرگراه شهید فهمیده (تهران–کرج)، خیابان شهید دستواره، بالاتر از پمپ بنزین، کتابخانه چیتگر", "phone": "02144724992", "manager": "آقای جوانمردی", "managerPhone": "09190799700", "map": "https://maps.app.goo.gl/StAccUUbWsZUUQpA9", "intro": ["اردوگاه چیتگر امکان تجربه فعالیت‌های طبیعت‌محور و مهارتی را در قالب اردویی متفاوت فراهم می‌کند.", "فعالیت‌های قابل اجرا شامل شکستن هیزم با تبر، آشپزی در طبیعت، قایق‌سواری، دوچرخه‌سواری، عبور از موانع طبیعی، فوتبال‌دستی و پینگ‌پنگ است. پیدا کردن پرچم با GPS، روشن‌کردن آتش با چخماق، عبور از باتلاق مصنوعی و عبور از لوله آب نیز از تجربه‌های پیشنهادی این اردوگاه هستند.", "با تجهیز خوابگاه مجموعه، امکان پذیرش و شب‌مانی گروه‌های نوجوان فراهم شده است."], "inventory": [{"name": "صخره‌نوردی", "category": "امکانات"}, {"name": "راپل", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "PS5", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "خوابگاه", "category": "ظرفیت"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "زمین والیبال", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}], "region": 22, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "bahman", "name": "فرهنگسرای بهمن", "type": "فرهنگسرا", "address": "تهران، میدان بهمن، خیابان وفایی، فرهنگسرای بهمن", "phone": "02155058832", "manager": "خانم حیدری نژاد", "managerPhone": "09053126494", "map": "https://maps.app.goo.gl/38TCX9g78BbJSTh89", "intro": ["فرهنگسرای بهمن از مراکز باسابقه فرهنگی در جنوب تهران است و فضای آن برای اجرای اردوهای گروهی و رقابتی مناسب‌سازی شده است. ظرفیت پذیرش اعلام‌شده برای برنامه، حداکثر ۱۶۰ نفر است.", "اردو معمولاً حدود ساعت ۹ صبح با تقسیم مخاطبان به گروه‌های پنج‌نفره و دسته‌های ۲۰ نفره آغاز می‌شود. برنامه در سه بازه اصلی بازی، پذیرایی و اقامه نماز، چالش پخت ناهار و ادامه بازی‌ها اجرا می‌شود.", "محور مفهومی بازی‌ها «هدف و نشانه‌گیری» است. فعالیت‌ها می‌توانند شامل ایرهاکی، دارت و بازی‌های گروهی و فردی مرتبط با نشانه‌گیری باشند. امتیازدهی رقابت‌ها به‌صورت برد یا باخت انجام می‌شود.", "بازی‌ها شرکت‌کنندگان را به سمت گنجینه‌هایی در سه فضای ساحلی، جنگلی و صخره‌ای هدایت می‌کنند. در اختتامیه، جوایز و بن‌های تخفیف متناسب با امتیازهای کسب‌شده اهدا می‌شود.", "بخشی از امتیاز جمعی نیز میان شرکت‌کنندگان سرشکن می‌شود تا اهمیت تلاش فردی در دستیابی به منفعت گروهی تجربه شود."], "inventory": [{"name": "لیزرتگ", "category": "امکانات"}, {"name": "تپش", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "دارت", "category": "امکانات"}, {"name": "PS5", "category": "امکانات"}, {"name": "بیگ‌بال", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "بردگیم", "category": "امکانات"}, {"name": "استخر", "category": "ظرفیت"}, {"name": "خوابگاه", "category": "ظرفیت"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "زمین والیبال", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}], "region": 16, "capacity": "حداکثر ۱۶۰ نفر"}, {"id": "rezvan", "name": "فرهنگسرای رضوان", "type": "فرهنگسرا", "address": "تهران، بهشت زهرا، بلوار رضوان، جنب قطعه ۱۹، فرهنگسرای رضوان", "phone": "02155201531", "manager": "آقای هاشم نسب", "managerPhone": "0902412797", "map": "https://maps.app.goo.gl/eGfTBv1yyZKagDeX8", "intro": ["فرهنگسرای رضوان با محوریت برنامه‌های روایتگری و بازدیدهای فرهنگی در محدوده بهشت زهرا فعالیت می‌کند.", "برنامه «بهشت‌گردی» برای گروه‌های متنوعی از جمله دانش‌آموزان، دانشجویان، بانوان خانه‌دار، مساجد، پایگاه‌های بسیج، مدارس و سایر مجموعه‌ها اجرا می‌شود.", "در این برنامه، شرکت‌کنندگان حدود یک ساعت در مجموعه حضور دارند و از روایتگری راویان درباره دفاع مقدس هشت‌ساله و جنگ‌های تحمیلی ۱۲روزه و ۴۰روزه بهره‌مند می‌شوند. سخنرانی و روایتگری در فرهنگسرا و در دو مزار شهید شاخص جنگ‌های یادشده انجام می‌شود."], "inventory": [{"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "زیارت قبور شهدا و روایتگری", "category": "امکانات"}], "region": 20, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "enghelab", "name": "فرهنگسرای انقلاب", "type": "فرهنگسرا", "address": "تهران، خیابان کمیل؛ دسترسی پیشنهادی از ایستگاه متروی کمیل", "phone": "", "manager": "خانم حبیب الله پور", "managerPhone": "09123974667", "map": "https://maps.app.goo.gl/DJPRs3cm7L6xYFUz5", "intro": ["فرهنگسرای انقلاب مجموعه‌ای با وسعت حدود ۱۰ هزار مترمربع است و امکاناتی مانند کتابخانه، آمفی‌تئاتر، نگارخانه و سینما دارد. ظرفیت پذیرش اعلام‌شده برای اردو حدود ۸۰ تا ۱۰۰ نفر است.", "برنامه معمولاً از ساعت ۸:۳۰ صبح با افتتاحیه در آمفی‌تئاتر آغاز می‌شود. نوجوانان در گروه‌های ۲۰ تا ۲۵ نفره سازماندهی می‌شوند و هر گروه نام یکی از چهار شهید نوجوان را برای خود انتخاب می‌کند.", "اردو سه بخش اصلی دارد: کافه‌بازی شامل ایرهاکی، فوتبال‌دستی، دارت و بازی‌های رومیزی؛ بازی‌های تیراندازی شامل تیر و کمان، تپانچه و لیزرتگ؛ و چالش گلخانه که در آن شرکت‌کنندگان مراحل کاشت گل را انجام می‌دهند و گلدان خود را به یادگار می‌برند.", "هر بخش حدود ۴۵ دقیقه زمان دارد و گروه‌ها به‌صورت چرخشی در فعالیت‌ها شرکت می‌کنند. فعالیت‌های جانبی مانند آب‌بازی، نمایش خلاق و طناب‌کشی نیز بنا به شرایط قابل اضافه‌شدن است. امکاناتی مانند راپل، صخره‌نوردی، فوتسال و استخر نیز طبق معرفی مجموعه با هماهنگی قابل استفاده‌اند.", "پس از نماز و ناهار، بخش ویژه مدیریت اقتصادی اجرا می‌شود. اعضای گروه بر اساس یک آزمون شخصیت، نقش‌هایی مانند لیدر و طراح می‌گیرند و با سکه‌های پلاستیکی درباره استفاده از بازی‌ها و تهیه اقلام ناهار تصمیم‌گیری می‌کنند."], "inventory": [{"name": "تپش", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "دارت", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}, {"name": "لیزرتگ", "category": "امکانات"}, {"name": "بردگیم", "category": "امکانات"}], "region": 11, "capacity": "۸۰ تا ۱۰۰ نفر"}, {"id": "soleimani", "name": "فرهنگسرای شهید سلیمانی", "type": "فرهنگسرا", "address": "تهران، بزرگراه آیت‌الله سعیدی، خیابان شهید فردمحمدی، جنب ایستگاه اتوبوس، فرهنگسرای سردار سلیمانی", "phone": "02166231118", "manager": "خانم مهدوی", "managerPhone": "09192983848", "map": "https://maps.app.goo.gl/Ed1JXKHZCt7vaec79", "intro": ["فرهنگسرای سردار سپهبد شهید حاج قاسم سلیمانی که پیش‌تر با نام «فرهنگسرای بهاران» شناخته می‌شد، در منطقه ۱۷ تهران قرار دارد. کانون قرآن، زمین‌های ورزشی و کتابخانه بزرگ مجموعه، در کنار سینما و بوستان مجاور، فضاهای فرهنگی و تفریحی متنوعی در اختیار شرکت‌کنندگان قرار می‌دهد.", "با توجه به شرایط فیزیکی و محیطی مجموعه، سناریوی اردو بر بازی‌های متنوع و عمدتاً گروه‌محور استوار است. برنامه می‌تواند با بازی‌های فکری کارتی و رومیزی مانند پایاپای، نیکیماک، کاپوچین و گمانه آغاز شود و سپس با بازی‌های تیمی و مهارتی مانند الوار و چرخ تانک ادامه پیدا کند؛ بازی‌هایی که همکاری، هماهنگی و مشارکت گروهی را به چالش می‌کشند.", "در بخش دیگری از اردو، بازی‌های حرکتی و کلوپی مانند ایرهاکی، فوتبال‌دستی، والیبال نشسته، وسطی و دارت در فضای سرپوشیده اجرا می‌شوند. این بخش امکان تجربه بازی‌های پرتحرک را برای دختران نیز فراهم می‌کند. برگزاری اردوهای مادر–دختری و همراهی مادران از دیگر ویژگی‌های این مجموعه است.", "در مراحل پایانی، بازی‌های هیجانی مانند آب‌بازی و لیزرتگ اجرا می‌شوند. همچنین شرکت‌کنندگان در فضای پارک، با دریافت وسایل اولیه، مراحل آماده‌سازی و پخت جوجه‌کباب را تجربه می‌کنند؛ از آماده‌کردن منقل و زغال تا پخت غذا. در پایان، جمع‌آوری وسایل و نظافت محوطه پارک نیز بخشی از برنامه است تا توجه به محیط زیست و مسئولیت‌پذیری در کنار بازی و سرگرمی تمرین شود."], "inventory": [{"name": "صخره‌نوردی", "category": "امکانات"}, {"name": "لیزرتگ", "category": "امکانات"}, {"name": "تپش", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "دارت", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "بردگیم", "category": "امکانات"}, {"name": "زمین چمن", "category": "امکانات"}, {"name": "خوابگاه", "category": "ظرفیت"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "باشگاه تاتامی", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}], "region": 17, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "nojavan", "name": "فرهنگسرای نوجوان", "type": "فرهنگسرا", "address": "تهران، خیابان رازی، محدوده میدان قزوین، خیابان قزوین و خیابان مرادی", "phone": "", "manager": "خانم قطبی", "managerPhone": "09122952089", "map": "https://maps.app.goo.gl/rGfMC37yd4hPMXW86", "intro": ["فرهنگسرای نوجوان مجموعه‌ای اردوگاهی و بوستانی با وسعت نزدیک به ۳۰ هکتار در جنوب تهران است که امکانات متنوعی از جمله شهربازی، سینما، کتابخانه و مسجد دارد.", "ورود شرکت‌کنندگان معمولاً از ساعت ۹ صبح برنامه‌ریزی می‌شود. پس از توجیه اولیه در سالن آمفی‌تئاتر یا فضای زیر آلاچیق‌ها، نوجوانان ابتدا در گروه‌های بزرگ و سپس در دسته‌های چهارنفره سازماندهی می‌شوند. هر دسته نقشه گنج دریافت می‌کند.", "گروه‌ها در مسیرهای چرخشی با فعالیت‌هایی مانند بازی‌های ورزشی، پینت‌بال و قایق‌سواری رقابت می‌کنند. در کنار هر رقابت، شرکت‌کنندگان سرنخ‌هایی برای کشف راز اصلی جزیره گنج به دست می‌آورند و مقصد بعدی را از روی نقشه پیدا می‌کنند."], "inventory": [{"name": "تپش", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "دارت", "category": "امکانات"}, {"name": "بیگ‌بال", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "بدمینتون", "category": "امکانات"}, {"name": "زمین چمن", "category": "امکانات"}, {"name": "سالن فوتسال", "category": "امکانات"}, {"name": "پینت‌بال", "category": "امکانات"}, {"name": "دریاچه", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}], "region": 11, "capacity": "تعیین با هماهنگی قبلی"}, {"id": "tehran", "name": "فرهنگسرای تهران", "type": "فرهنگسرا", "address": "تهران، میدان المپیک، خیابان ساحل، بعد از زیرگذر حکیم، بوستان باغ نو، فرهنگسرای تهران", "phone": "02144161119", "manager": "آقای اسماعیلی", "managerPhone": "09129740609", "map": "https://maps.app.goo.gl/9NGmqMn3Msh7ak119", "intro": ["فرهنگسرای تهران میزبان نخستین مرکز «اردوبازی» در غرب تهران است؛ فضایی حدود ۵۰۰ مترمربع که برای اجرای بازی‌ها و تجربه‌های مهارتی و گروهی طراحی شده است.", "امکانات معرفی‌شده شامل سه خط تیراندازی تپانچه بادی مطابق استانداردهای فدراسیون تیراندازی، تنیس روی میز، فوتبال‌دستی، ایرهاکی و اتاق گیمنت مجهز به سه دستگاه PS5 است.", "فوتبال حبابی ۱۰ نفره با تجهیزات کامل، زمین بیگ‌بال، تخته کورن‌هول، سیبل شوت دارت و دیواره صخره‌نوردی به ارتفاع ۱۰ متر با قابلیت استفاده هم‌زمان دو نفر نیز در معرفی مجموعه آمده است.", "این مرکز امکان برنامه‌ریزی و اجرای اردوهای مهارتی و آموزشی کوتاه‌مدت مانند مکانیکی، نجاری، رباتیک، بازیگری، آواز و سرود، اوریگامی و سفال را نیز دارد."], "inventory": [{"name": "صخره‌نوردی", "category": "امکانات"}, {"name": "تپش", "category": "امکانات"}, {"name": "تیراندازی با سلاح", "category": "امکانات"}, {"name": "تیر و کمان", "category": "امکانات"}, {"name": "PS5", "category": "امکانات"}, {"name": "VR", "category": "امکانات"}, {"name": "فوتبال‌دستی", "category": "امکانات"}, {"name": "ایرهاکی", "category": "امکانات"}, {"name": "میز پینگ پونگ", "category": "امکانات"}, {"name": "کورن‌هول", "category": "امکانات"}, {"name": "بدمینتون", "category": "امکانات"}, {"name": "فضای چالش آشپزی", "category": "امکانات"}, {"name": "زمین گل کوچیک", "category": "امکانات"}, {"name": "فضای آب‌بازی", "category": "امکانات"}], "region": 22, "capacity": "تعیین با هماهنگی قبلی"}];
 const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAf4AAAEmCAMAAAC03AJVAAADAFBMVEWL3u7foJllzufeV1ub2t2rVldXpZ3ckmHvmpWsIyWu4Ohm1qPnoTT65Lb6z4qzmWQvoGb0sK6hn5Hqp1P1zmVf0+/YV1ph16DgKjHlKEZQs9Mvp9GN2rPO39BXtOPj7NNesJJ53PKY3bbwdHcjoaxKnHL7uMRxcXIbw+t406fZzqk7OjvbZS9Op3obwnA2yYevUzP5eISxUlKmNUTqbYS4kzX8w2ZAPj9RWFXbqXUbGRqgnp+bop4pelRBP0B2udGHt8nru8Jvbm50spJAPj+feXiBf4Cvd4KBgYKk3Lz/13kAeT0Aizp+foB+foBPxH23gXe/v8GKucn///8Dq1X5hQb1FRY2Njb2+/gErPECsvArKisCslfyFyT5fAb3DBPT/fU3NjZDQ0MOqNX79tLsiCn96LANmVX76uzViS776dFHR0cTp2PVGinzkg/vJCsops5nZmfPJS3wli13d3enp6ctmGYOtGX72JD+87IsLCwnllruIhjQl0y1+/UKs9fFxcX72NCvMzjTlDL12K7+5pMqpmqWlpbVGBa6urr5x3FaWlqLi4tTU1PSpVTH6fDzp02v+9fXhxLwyI2M+sL8yMzzuG8YnGLRqGzG/fX4tVG7/tyEhIQcGxz+1ZK0KDDPi0f/nqiysrL5ho74pjT1DCUQm83WIxb91XTStnT6t7Pxx691dXbPuI+u+/sQilAxmbdOtdGR5/numUn8qa0ttXMsm8tLqcvNNTUnqedSuYqW+srYxJD5lpPXCBOO1+6t6vf+uVT+ynqp1+wvtdJRuIb32KcspLtIpHdst5KQ2LT42MX+56wniVlAPj9Pxo6C+P64mE+7/PLvfCj8tWxz2Kmv1s399cdb3f7zdnX4tnZMmHTK+dz2aG5paWqr4/XsOErwqmfruov92+T+9Jcxi2NAQEDKRkvXeQ/7a3b4eocLnOYwuOfXkxT4WWhtx5dx1/SwN0es6Mus+9bJaWr9x8hruNTRdnEQpbpBP0Bb4KSenp6PyK2S1+y8bWfON0R9iAkHAAABAHRSTlNY//////3//VL2Kf/rH1z/3Cz/pf+VpJPz76jXVv/3C5dx/3r1//+d+XP/ufur///3c6rj//+Mw/93/z9T/8B2/xh5eLd0a/+EN3P//2v//3YTWgD//v///////f/+////y//+//7//v/+/7T++//+/or+/nQy/v///9n+/////gn///7///1K/hj/mlim////////WP///v8J/xlj+1D+/z8j/////v////////8q/v////////////+m////////pnH//v8y/v///wkt/v//Zv8Y/4T//wib/3b/////Lf///////8D//4X///////////8siQv/////mz7/UIz/GorlsQAAXP9JREFUeNrtvQd8W3WeLxrHsR2nNyCVNqGXYafPbN+9993y7n3NXbJ6b5YsybKsWLblInfjMi7xxDiT4tgxidPLhIQsJKQMIQMhcDMESAIpQx1gaQ9Y7r+dqnOkI1tOwif6E6x2pCOd7//X25Ss5LqF15TkJUjCn1xJ+JMrCX9yJeFPriT8yZWEP7mS8CdXEv7kSsKfXEn4kysJf3Il4U+uJPzJlYQ/uZLwJ1cS/uRKwp9cSfiTKwl/ciXhT64k/MmVhD+5bmr4P58//fe/nw7X73+P7/x+fGv+/PmfJ/J7vj77xRdfnPPUHLKeE1jkpafgAge/OPv1RJ189datU/70p3vuuedPImsKvbZu3frK6sT97NWvbP3ss89+m6D12We/iwr/9P/IrE7Q+uSTzLSf/Ofp8xNzGe6aXXupLxi0WCxryQqCVcNaFrLIi209XbWzE3TuGVP2pruOkeXirWPbOCs9Pf2LKTPuShD6M5Z/fPwNH2etGufyrTp1+dSpx2ZEgX+6291QnpuopUBryZK/mdgWmD17znP/NqsoJ+7V6Vn43FOzJ0h7U5YuAxgXRF8y1tLpdC7XsmVLp2ydGBNY/dlDfwjbs7PBv8SswtLs7FLTvOXi8P9FAH5FnIv7vtyGJY7Mn94+fQK0NwdSfWdn3OgXeTwWS/DXExBBr3w3de/eY3uGAKIFMRcLf5drz549e/cunTEB9P/bY38f9plMpoShj5bdFL5bFP7Pl6gAeokjf7RUG525hxoW3z7/j+Pi+XNmQSTJ/3EtpVIJb2YtfHVcLGD1lNvu3I+BpcCVtgHwnQKdrnLZ0nvGxwI+u2PemOlxU3YpoVu8Jkj82YWPZ2ebsuf9ThR+hyLx8G/cqHIu3rcvM+1H8cuAP85PWWvJmdgyWCx9c+LH/5Up2/fs0RUQzMFNTPQjBIFOt23b9u/Ggf7yeWPh3XZTNgV/wtg/EACmy6+Iwf9HB2HdKtUEqB0uzjPluSrwX65iSXx64OsvPreQ4fmEluNlAGQLLJzzYnya/j13EoYPcZcRFsCR8RGLtQHofQDExm3fbY2P4d0xz2QvLcyeOL1TrIO+UwrvmrZGhb8cITgx+IU1QcfgT+LB/8URoNkXsXm+cnzgAyXQEpweDwN4+wvXEIX+gxhbWXTsGfiZfYBZwLb0pW/Hg/7dvlXh7ISBz8BPbu2mz0RVP8D8VRT1M0qcuFrPfUjdY54ifMRJPtHpWPwXqZrYC88tLOJAmBOxD5T065F/2VsAP+35hVQG8Mo9y1iUzoKSw+AJQ8Bwc/cB623wJd2ye7ZK1vZ7TQT7QjGJX8i5iWeZ4HvGYsOfKwn+XPifFPip5XQP7rtdGgP44xyg7efkCG4AJUsacIFXCm8Y/FTNn2dLRH+va4iNLUup48FP6Xky9gagtEXqfQ/KdHvukaYBfpb+95jypTDzccK/6rOYsl/6Kt/EZ/Vc+PmvbdwoxQh8fc5CQwymTguFmhpqR8RUDxbOeV2Cwr90j44BsIAHOUXRtD1AUT9f8pN7eGvoVt4mwQT43fJ5wNKTCO+4pcOq391A+BUbHRLwf+Gi5Vo0oY7/YLD7NwgIe+F1LfhCbD9bOvLyyAQ0+gKGoRfIHqSgpwmeZhS0okjLf51r252xnQAPHR8zhU3ZktEvHI/uLwF+xUQ8fdGUQrxjFv8oBu0/tTCKMwfCvNNDP97gb5LoEYB7Y9acWObeMkbhFzbp8EtDuqEhyr6HNgKX5pl9QI6R6YaWxgiurV4e5ov3qOiP0/SLDb9icuHPdWdGp/8X+iyiZIwsAU9PO33Ahjo/Bb/Ss2FDFOtACbaOZWF0+T8l/asPhmi+LmzTo3s61wc6HYF2/35BYcG8B/xfqXPFMACW+wD8paWS1flxbYDY8Kvigl+lcqLDKWijm4zlDQ0NueUqhTsK/rPnLKQwVAq68ZQ57bVdtPBvr/NTr1t6hns8Sr4cUDK3SiXYPXPuiiL3l+kqdQ9Syjvf08c8N3Tk2Yodz7p0AOP3jzx7eMdfXTpG2gtvGWgATBGX/3c9RNh+oSTGX0rFAuIUApMAvzMO+HMbNsETODLnR5P7SmEapuBXthuN9JPt/i4a/uG6JgZ+ETagjCL/3967UoclOrMBCljqPLMlplaANRXCv39qhbpi2lRKD2CpiHyZIdNtfzsK7ZskM3WCuMk0KfCr4oBfketcssTpUMAtoCovRxZjzOUEZ1gsRv9I7ivZNMxHUplTU2bcQFG0p6eP0gODdXXtMXxD8KNmPSVy6q1Lv+K47fkeHcab+8EOdX5+/uHtLt2eO+E99V9lBbICLsuQ8fw/UE7ctlXUzWvCMEqEP3vs+InjPlPcWsD44VeJOX8A/A7mLSrkNoyyDZADCOj/wkJ49p89SiUNOMeOp58rsnQZaXXfEwwSkZDTVjdcQ8kEEQYCnzW8KiL/796OxbkswsFbwDj+EfxHpkLQK/7qGnI9i+CfKos4XmjbuO4Rc/WZCNeXACaU+9m+sx0dPjty48ezARKh+hFoDykc7rQvR/PNVuuutH1ulYIWAMC6VykidoCCEw9QCPr/7nquU1Tj93gsWO/P6Qy2WSjnz86uEQN2BHRa2j1ANSRuPo9BVAP0/FnI/F99z0pdJZvX821+Ge3f0+mmVuRD1NPTv4Do5x/eS1n4bBEgYzmN8BNDywTV/1fuMGXTulxMNMHLdt+9anV+xykUE7yu8KsYPqBo+GhXyGrON5vN3SkXNm5UUMhuVIH/FCIBASIAFPuE2P8L7Z0iTr6cDcPtHiqQvzZI3c9pN3YZ8BGe9qCFcvFe29AvagQoLYLi/7u9Lp2sQBYLfvRAd2wagv/Z9MMQfvO0PYwLkAM/22kItcJtd68WFvylmPClIVlqOtoBzttxwGTPLk0w849F/ZRX2OkeXN9tzqfW6JeZUAEoBwoAkAdut1sR5RM2bQLyf0mk+vf6QlHfjXLDIn8T8QPnGC76L5F7PUai+ln6h/uJuCjq7GyqE4MffL5hYST+ryzVFbBUPnGTD5P/dkT++WgX5D/rep8JAURE/1lqADD/bxNw9c4bI+hLc+Sbwm98is6rPnEqbLpu8GPKpeBXOFI3M+jnmzd/7wDPNyD4v3e7MxVRtMBNDeVAdvx7JPEHlaKqmweYeDWdmPsbLhr9DPyI5A1A7++nj11UN+wR9/4YgpGc5zvXkAzrbwVCoX0Zx+er0x1DMh8v9Z3LCmR0SFgcfnjM0LJI79/dY4CHS6N9xOjtYyfV6OzqCl/Yfh3dPk4nNt/KgXx37BvV57OW+aB7sQLAD95+dXMolOLeGM0ILHcqIq3/FxdaIgw2OqRj8HT5Z31InjTU1mLlz9Jk7EE+AEPQWDdLCY8ExD+rblG7IVoQOIL83176Afb1ifj52dSP8D+yg8JfveODAs6rBby3cFTH95fytf8p83pLoeiX7O0Lp9Nb71Pf9YQf8nzovCmHB6Va8znwd38P3ghfca63mkOjFxTi8IMNBPB33M4n/p8bIohfSan/SkPwIoJfieA39mM5juDHbGB4FlYNizprFvXXGAT5CHnOwt9592zbXyDj+OoKBCx+2ounq1xJk796Ly35Ob6+SBsAvv7+tu+44n/13b6wiXbjFcaG336qgz51xWlTYcLgz3LkRnP7ON1IpAMVH/zndKxHoBPs4Z3UxQ0wsWfjJ++AZ6wXFLEsCIWDk4PxOkrri2KxK3OCTe1KdKdoS5nx5wag8tc01TXlAG3fEvQbeywY35p+qAMW0a4+oU/jGf9bXQUFkYBHxHxZbtz3P5iGQUA2v4yy+6NnAaOXKznkv/oOO8zAiwM/+wmG5tQdaO8gfbBwcuF3Oj5af24xoH+Vyqly5rp3sUkfqv8/w2nCG98zgwtjdcaC36lwP8GBvydK0qYHuXia6hYRUOcajUGAPoK/E8APeL8RWIM5kOWDpwwYfspLHBk2svyZA/9SV6TTRlYgAj8J42zH8FfsjXxPNPhlOo7v964fQ+zjSurrYKkdFWfHiMow2fArvrRaraNpTszSFdXdNO2TtR4Rf8PVbqQJOknoUDxzTKHgxH5eFFPWcgD2BkTH7XVlz9QgVr/WaOyB8Bua3m2C+mBNP1L2EO3X1bVTST5FolHDhezcn60r6UC+KJQsfgCdQwV7iAR+clslNxEgEn6uIqg7wib/GXFnch9VM0QH8D9FAoWTDv9moOpZ1yuQQ8d5qPp+FvPH8DvLAdQNGSH44KAbwa+KAv9GhZst/V8QVNaKZm3weADMCE7LSBmU+UUA/i5k70P4F8EoYM0wEAIIcbBFmqDgV2KglUWCSYIGyxyO2s/YbTJuwK4gQpUjyVyuqYT5f/EVC/4CEfhZcqXyGPuaP2SPD//S7Hs58KuP9mJYJw1+gp9zF9T1zGnVbvxwfT536T9SqJzOzDSIvjmUCk3AXEEBQD23UdHwBBN+m/2qEPxFG5rqeoLXCIKWmqYyf1snEgRlddDDa2l6dwS8cCYlVJsBEC/qbBvVo7gPZvuWni4RC5Ad+n0Fqv2U6hbh6OU77mXIO6TbW0F+9/NfVcpowhfyGPB2j0zHsv3vmhcn9YdXdXAv+zQfyeGeZPgPpSJS31y9CXr+nM5UPvwXDqmchzalwKPM91cjPSA6/BvLWZG/F3YKUj8A/F2AoJIY921+IOtx2KesHRl+70J14MyodfRRePiHw/raYCedHNDuF3MAGNa+wOL9HxTIhHR2NjXT/jwdyvgY+iutfqPIn2T4CyorjzHC/7+dKo1LbzfNo3g/xXcrfHHkfo2X+YMtoPgeK3u7rjqckLKdu8xs1m89qFA4B6t3oefeOecuh+9R0ZlDbBlAw5+7ieb+rz9nEDTSO2v6/XXt15SU0G43Gi8azoCHw+/2G6C913URmgJA74fyYe0lq7Edc3vAGSw7/XWLPCK+n85XX6e9/UM8oLlmX0SCZwGj+MG144iuQBx+vhMB/P2Kueh3m+Jy2AP4OwjwK6jTn1glPfN3IvC7Mb2bU1Ib4FOO1JCZJYVG0zYqDu07iAR/fjeREMLZ/1ROsCp3XyYV+Hn9okHQRO/stASDhg0bPMQDYOky+nfCOxl1i+A7drZnQFvQ7w/CIy6GrF0WbO/l5GywBJuaajo9RcKZP0Ea/r37uWU8LGVNRH+XDe1g4IeBf0bFiwU/uP2KCfzNMyGHj/Q9EFaTEy9QkysPuX9hwuDPFTXYFMjWA0jfn/b9vk3g8Zv3M/hvftPtcKSlEA/QuQZO1FdY+wPwlzdQuv9sg4C5R2x2pWcYiPy1BvSkp8k6unYnUOlgZhc4wII8hZ4NKPznN3Z5ENew1PR1+btqLPQnRWoVlqfYRr+MK/lFg73o9n1K7yP4b9dxc/+j2v1AfCyluP8MHwngSqzRAno/JXLST1La36pEav6i8Dsb3KlIrTPnd5/bt8l5yOlYH6KuQHdqpttxgWwH867qBic34Cu0ARSA+Tv+Qpl9Arwf+3qAyO8E6rz/IiRZYAPsrLVe3EklA+QYPAYquK809BiNfdcQ2kBkANPQ4kECQ6kUcv7Quv93ccIP/mMTPwz86+icrtjwy2SVrhl0rC9e+GdS8L9xgoI/zDD/wkmkfrADziG8wU8P/ZfBJfsyHanv3f/OO++suP9nFxyDTxwMUeinNqiiZokwMkCxhJx6To4w/AQ4T1NZ2Ug7lPnKov66RUXXKA7PzvsvGh7u70R7oabJWObvL4peAEAJ/9s+oJX+giile5TyB/7umco2viD5D8kkuX3IFnFRhZ932+NI20Tw30vO2+HbTb6D+r5sJldgUuFvcKdQjv53Ut7bt8+RmflJGlifLHFcWL+ZUgW6v3Q3oKwfLO8VSAFsEIbfScH/a0H9DLNtoMmfCT5TVubHkf2a/g2dRQj0Im4257X29k7k6/csMhr9GRZ6CwnXB7YR+JfulwQ/88T7+yvU+ex4l3qHFPiZZFDXUqJ1ALOvUDL1Z7PhPxkOU1vwNE32kwg/wLI899AFoNuZEf2b37GGNmekpf0U4p+WUktfju5zAH0nVPs3whxA8HEqUdkP8Ce630Kh7hwGA+2zVwIjzmh8JmjppDBH0uKMAR7TSQN8Bjzy9PvL/D0GZazKjxri+FtWIJOJoifg99PtgeEedT5x+6Bsry+2uaK8X8bJ+obCn0T6e+Or1SvMnkfgV5+wm2j4S+PZP+OFH+VyNlxNCZnNaqwC6K2hUPf9YHWHrDT6oZRqd4OTsu8V0PUvhj/0H7j/Gbs/BOD3eFCtD+W/s7R1lRn9QQw/YgtKZdHOne3tng2z6PiOwQCFQ5k/uPaMklIPxJaFgv99GcPXYxXvQ83tTlauh3maGtCD+vA2VxStn29U6JaRi++LB37AJ0w0/MftJsr0Oyo942e88MMncd3vkp+FOK5evZ790Dr6HjgU6H1OSN3u6urM6sFMB3mzSsCdRIL+f1wb6ZjpaeoJ1nTSvFsJQz7vDnuQPphTZABmXV2Z3qqH6+G2mhqiDMwCTKKrppOV7Xmt0+MRsv5rnqIUf5loYUckjrL3t+2AIl/9LHL6m9N34L2wp0AmKygoiMlAkJT5ivL4xgt/mLh8O1aVZr9GdkI4+3rAD8ACTF0BzTtOqEePOAFRhEa/3HdoI23XLz63uXvzwTedIsS/MSr8OU3+urpFHkr7gz4/S4+/yUMUuQ1NfmOZ3mg0QvjL6oap3N9Zdf6+oKWIkflFnv6mpn4Bl2INVv2nuGSx4GeFeoGJt53kef4TQiId6+IV0alfxmX+Ogr+UonA0/B/TOA/RTv/oeafOPgpt0+UcO2Fg7VWfb7ACqV8hBg/0vg2DqZY9WarOd+akoYYAHx6k5uzu1S5m3DB3wsWgWDPrOHhpvbgpXaLxYDJFzAAGOdRGixzn3m3rK6r3YMye3M29ACSHw2SzH8PIwkMNbNqLEZjXV2/UNgHB32/4zprhGJ9HAewawcO8+/BWb7HXM/itE9XpYwT3yuI9AJWUoeQlK877LGqdwvZej90+t6Hwr3qk6uy7TMx/Cf5Kp/4g0TA71Qcqk7bLAj/rquD7gbaqn+vmxxk3ZV6SOGECoDK6VBsFIJ/tlALn84az85gj7EOkDwJ3xJbMGdnV1nZw8GgxdCJk/csOy8ZrU0bcHwPRv0R2IadPcPD7UF/10hQKH+cwD+F8edHg5968oM7KxAA27cR+I/sRdK/wsVK+IgCP3ppfzT42bn79D30ZLbJtOoAOvvHAH4ccT5/wsSHn84ci7ApEkL9Cqd7X+rB7gj0Uxzu1M21W9zI5aO4wCSD6TMOITW/4dHRUMpV7ofhhM+nLEJJHtDoA0y+rAyIc8DR6UqP9iajsd1jMbAafRgu+mtJsEepzMiwWNpGaq1WY90imEIErYOiIr4dQMGvK+CnZwuZf0QxrNymJnEe1xdI6f/KpcNegMPbSHUYm91ztwEf/ruF2nYQyMdMvt5ee2/YBFd2tt2eXZptsmfDHG+wjodNpT502pmlpZTP1w4XbAZnLzWFBVOIEgK/SuF2DFZ/aY6Ef8m5kNV6QaEqP7RY8RHrlVEnhF/VcNBqDV1VSIYf+fxrgn1dxjIjsOXaSQWfoQnId4vlUQMNpyHnmuViLaR/bBPubG96t0yvr+3KALqjkqkQ4kqAqPALSQNwq8ORvmePDO2/E8F/RKf7QI1d/x+8L5MIf8HbAvBzeP9uU3j3yh+fPn165unTu8P2UoC+CTyZnR0+sUKtPr8qbM8Ow9Dvw4+DNzwOe3aBrWGylz5++vSPwdq9Oxvul8L4VT8e/AJqG6wDUziv8tE3b16iOAhIPmVwY+6mxdUpLLeYdV8DUBsPPRGy5lvTsD8Y6JKKqPCzUnNyDO09/jqjEQiBHMOZtV1ldX0v942MtAPLjy4BUxoy/MYuyzVwiGfUatUbh/s3eOiEH0G3fwT8It46lmAYOoahfrCyoADDDxVHRP7qw3uHOMcKlovgiKHubcrpVyicz2n6uGMFy6+sXnFvui8choRtMp3t6OhYZbKbgPCvOBCG3TpN4fCp+9K/fU1NB6HV6o6O3sgPTwT8UIarFM7qCObf7Vj8ntWa3/09IP/MzFGM/jsQf/1iFP7PAOiH0hSS4FdyGIHB09bTBXWAIsOZDGPdyMsjxjKmnhdzgGAXEAnXgNz31OprR9raaiwGTvhIGRf8HFOfIn4ZYfQ7YEsHAr9OJtvzpBkJhP1c6S8CP8z4wPD/wS6Wzms6qlZzri0A9N7TYQC6KXzq+IF7w3Aj7O74+PgYgBTiPw2KBDXraHWHKTIMNB74uRtARXZEgztS8V+suBqCEWGHM9fZgLIDzNAmNMO8X6eiAUaIzetxFXkudgfFoH7k08PC21JTUwOp2ZAxqm+a1WQEHw6InfLsQHA7N/jL/C9bYBVYJyMWDBxVIjbzF3TWUiX6Lhzmn3akUibbj1Q/tQtWee9FV/7JvXui9AJjRQ2iw48qeXzT1BHXV/3pTB9q9mgPA83gFGD/q2B12Nh930Yem4+ywBIPP9WszbkvEn7FksHN8PYjR0O5+z0MP3rlYWDv5ToPwifedFDUj+AvlwA/BM7ggW274YMMq3XWLCM0KvR+A5PKDdXEvjJ/H9wjRR6PgWwMZZTOPxJVP1aqhgtF+szIxY/hz4f2/p6V2Bp4dg/D/blv5cJfIAg/S38vDZ86KQRpxdmVCH5TeGZHR6nJhDJ9znbwD0VJgD7TeJi/BNUP5+4oIlQ/vcLZgIo/ulMB3EsY08D6pcPhuArDReb78eeqKD/iJgK/QZDtGyyWtcER6N3TA3Guzwc3oXfM3T9vKkM2pT7I0+X9ZUZ4nL6srAyc1VrbtaXP0knMwKIIB3B0+DmtGXCan2sqrul7EEL4PpYDlTD+69qO8f9CR5WDFnBzhlnJIAh/YfgL2YV8EaBC81L9KbDzgK5vOnv+/OOlkO0f//a8kA2uPluaHWn5xZPtI74BcCQvEv4lCvemUZTqd9W5cclBOhsglLbEceE9K5QDP9uo4riRI+CnIYJanae9p9ZoBGBC+OHS54fM5pS2d/UIfisX/qLOHiPcIgB9Yxl0R+v1RmNdU7tHxPEv1fCj0NS5KojRh3Bk4C9w4Zo/9Q5dAT9VXDr83KyeUyeFQFWrD8DwfmnvATWEHxh7Z9VC6OdX+LBHMW74VTT1K0g/Hkbj41j/70TAf0FVrkpFZb/d65dkutdDQsy3mlMuLPkEe4qtB78/hAsFaUUiEn4kpD2dbW1dfkDLVqO/CejwtBawyFj38kgZPmEt35XbbtXv9HhQBNAArL/+RX4j2Ax6Y0+7xTNh+HXHMPHv+ECHO7zQ8MPGLYdx1veeyBCvrCAe+EmXDyD9z5PqKd66Fwr8MNgcj8Nu/2fNAtiD586aSgW6hUiHn87JgzXbyGOn4poBkfDnp4KXkcFnNnev/8g9mPYMoNrutLRMx8/uh1qAdTR1UMHTIwWYP+7W0F8HiHh0S9/cl2s6O2nNzTNSVvfyIgJ/104eoDut1gwDKgyBaoOhs7Pm5bnPAPZh9O8UqPmIA35E/MTZv12HFXjsAXgQ5327cMX/DhfTzWsi8IN16lv6uj75JPsqf2wCSh843W5w0O4DNFsAh60wUzVX6uOo88M44KdlP0GfCGrYklHBxl8RioD/IxgWVqRgoQ9d/dWDg598MvhJSrcV7kj95lSVgpMFBraasOqnNASbyur6PdymbrA6q8/of3kRlvzGiPRQi1V/JkLVM3j664wjNZZ47X7+mI5t2Lm/o1KHq3Vw2Hcq7galu/MwRED9T3s4vR259QLS4CftfLMZ6a/+Nv0NRrvvCJuQy+f0bpNpJjI5zE+q1dNmvpG+glH7dwumfsWl+iGsVZSxBw11NulGwq//CL37E1L9Zw2NHnzzzZ+9t2sXyQOyfjnIa/ohCn9OO9D3/Mhlx+nyVmQB2v3LIxj+2p0RlbvWfANPfYSVYBZ/HVABlHzdL7bdz2b/Q4T49+ow/DKMxzQdTgLYg33Ah/fqZKy8v3HBT/p1mT6mDHmg8aXf96v0aTi5pONodnYvYP6nw8DyJ4ek3/eG78QKVuWncBBQuuFHyB+ZfU6n2+0A/xwKltx2Rzj9redQ+t6hCzAF9Elk9CGWb8b5Qd0fQbHvRLn/KAQAPlvhEIZ/p9+qt9YGPUU5yjMwo8dgALbcoxlrM9amWGszgn6o1vnbucY8uPuhPr/GYjDUwD+0xV+0c20t0AiNhrjgZ3n7ZZDeda7Dakrvg4+oTH91ug6/GxuF+VP30BVDApUCUlU/2LvP7mMXc377xuXLbyAbT33CHvZB6jdl26HBUdFx1PfGfffdy9IQAWMoFUr9jA9+FU7SUCgONUD8nQ3s3M1I+PUZkLMrnIur6ZRAM/PXnLoP9Q9Q0eeIAn+70VprHYWjPJQAfQ/Q4sDqgesShP9SLVDqewzcHF6wFTbk5y8CxzU1gb/tGzzk6TNra60PI/glMn9esEcGK3uApofdPDpiBVA1ftsx/LKhvdgfvJ+hdX6xWDzwwwZO6Sz41R3pl0/5jp94LV99Evv7Pw7bTQD+FSd8ly//PUr7N9N5oHbh3L940j0aNu0bdMNYzaaGfV92W60p5753UBtApch13x8h+9dT0qMhdRdXNJhDB/cdUsB0QV7woOE/BOHvs4ZSrKMWy6xZI10hbMkjA/Ddd+uM1hSDZ8Osi+0GTi4XenARG33wYPBXX2asfebizuDaYK1xi14fmepL4Kd9sfzqThaAuiMVOK6zkphxrsNUjVelDr9Lh8l/moud1hnR6gmfbEYsww+3cDrJBlX9re9yb+/u0wdm2k2mAyjFs/TAgdO9veHe9E85iedHw6bSCWf7NKSuP7cY8PvyhkczQkB8hza/ydA/gH+zIPzluO/T9+s5+G9Ord6nUOVGVA+Kw29Nya/19C9aZDRa84EceKarp2dkZGTRIn+tPsWAnL9nOF3/kBhoAiLB3/XMM1u2POP316J9UOvvutg2EfhJaQbu5VaxEiv6Be8fqaCyfCtxA/gHddvUUNypj9DDPyYEP/TtAuPPTBl/QLmfdrS31+TrXZltCgP4P4bugfCYvbd3ZgUL/SfVJ329IvPf4mD+uZsOdoeufq9SlGeuJbw8lHoI5W/jPj+7zILUj3eQo5rT/uGco0Eh0OxJFP42o/FhfW37cF3d8KJ+T1ERNdQF3GmzWoM8Dx6p/7S01dX1cFzGHhgprPP3+eOBP1LvK6Bq+iruhP27YYF/AV3kp3aRTrCVXyFTUF2xkmoDx3b1wlUZB/yF2aWlJt9RXuDn2/tOwWiP3VcBmT88rtd3nOsgUh84ahKb/heP7Hefs1rXOxSq8k2UKA+th80dYHEWQF+RIgA/7TB0D7JfNqe63bmRnR6jwr8FwN/f09bZabF0dtL4d35oCVmbkF+HN9nF4IGtPtZeY9n3UP8LBvt7gKo4DvjZ5D+EY7rPAqgJ/EylxxHiB6is3EsEhC5C4YsffjR30ef7Fpv8ZooDdBwdA6zfPgZl/25T9uP2sdMV3ODg+XSf6PQ/SfBTXRvftFrNaYCS3XTezq7FUGtXNGyCB6wXhx9unoPslz9SCFb8RIP/GX2t4CgXJbD8LQbeyB5k9QHi38CSBEV0C3gLoP78fEMM+KPldhPiP1LwPsno0T1P/7apugeRblipq7wTH6bTset9acVSVlkZB/zYZzPvLA/dFSd2j9mhUaCeaQqH/8/jn/KdwrtNpolk+uZSMx0aUket5vud4M4oUd9DBxXI/N/UUK6IDr/KyYefJPuXxwd/ZIO3HOVco3+YGtzDeHiKcgDxD3+IEgLZzwKGUWTxl00AfvgS0uqehP0bqeZ/rAJvXeWD0DSsrNTtoYMCLKt/fPAj9EtNpjBHsEPZMhMw/1MA6Jm7wYsH1Jxqf/WnRwFv2J1tGq/dr1JR1O889F4IaGDVbvd77+SjsH03QDGzOi01dR/cI+v5Xl8zgV+FNQd2+v+bTnqkn2T4y7oYSraspSY2G67VtBmtGZbIpKC+2to+CxzlvDa4di24oQ3/DQD+ubGZv/BABggcSvIwQ+KnQji6IyxFG0gEov7JiH2wXVfAtHhlzMq4qJ/q9Gg/ewDb/2aKwk+euPz36nz12cuXv+XnhBxYyRr9OVH4P9kMlO71TndaN6nd/CmQBFdTui+lIuYvBj/SDDdlsODXv6kQyRqUwPyLPBuAyd/V5fcPDy9a1N/e/3OjsYsXI4CNHf3G2gxk9OPV378Bl/Zfy4HUH4fmzx3HBnN8pmHJP0RytQD8D2ItG4MNTAEALCR5Hc4C36HjDfcaB/wIP/Cvd+z4SYb/rzivVld0zEwHz8zEzyO1QI1qzs6f8JlQ8k+pSOFwfCGfxakhvd56MC0ztdtsDr2T8slPr1bPtVpDm1PhMe91R8DvptW78k0Z7JfOueOHP/9hS7CtbwU0+8vgqgML2fMwlt/1IcngwtzBYAle0uebQ3p8AFngy9de6gkG5/rLRmLAXyAEP5WfjdW8aR+8T4/11GH/P47zfIGBRXrBB4j8zdtdOnZrSE7OkGS7n5nVsHvmvR0dHQdmQn7/MeQFr+H+HkAV3B327Z55ALzaMROY+9mmwlIW8PxWkXHAD8u0HGng2od2rf9p2n9ZkJL2ySepb95v1VtDGZnwmDf5Tn9zSqaTCgpt4sCvP7epPE74awH1wzIuGLc3+p8ZGelrA6uv7xljmd5sNhs/ZCSDEjVxgkWm5traSyN9YI2A9UxXrdUKdo6/K+g3xg8/Pc5JVoml79Sh9wvIJCdC5YfTcYUHgR9F/qcRfaBAMGcoLtlPc3CTyedb5QMrDO698S3rwp4Eot4EXzkF/q1ahSw+JsG3cCJuH1iq4U7dbAX6/zspCxakLdjVbdYDgtr1Myea9P19hNf3/kE33cp10zkO9TvK42f+oX5/nR/n6xpoU64op9Ozs8dobPo5Oz746FpY1Qub+Bexxz4Bw7/J7/dfrDWmSIWfxfOJ+Nf9lXHvUDsDZ/vv2FZB/LwkhRdwgA8qYNVH/p067uDXgrg1f6FSHbQdTB+rqUyAjlKqEMROETvg+ybRBuFxwK9Cnfeqv0RGv9kMeH4olK/P14+eW4KndwxGuP1Cn9DU38CDvyFu6gd2v2VnW1uNp6iIbcnD6k5DRo+x7udFrFEPhmBd3cWdFgNbF1Qiwz8Y3Nk+tyum20cEfngf8/Mnv9DJ6FHeMuzfn7rteQK/jsBP9305TFzBnK4u8Wn+Ql57GAky+U6qcRLtihN2eylO5+UMgiol/wr50z7i8frhjB+Fc303y3W/+dxiOKsDvNLgOMhn/mZgEtC635tsw+89xzhUv1HGmc9t7qvMWWs0zv2wCIIMHYDXzlj6yuos1zgDn7GrEDqIPBLsfqFxjTjad+xZYszpWCEgLPSPYKxRAghlEQ7txzm6U9GgL27gZ1zUX1jKytcuRNZg+CziMOoTPnshv7rLtOq47/hMFPEzUbVh44ZfcUihqN5MKnn11pQvU/c1kOnNmxzrI5z+B91i8CsE2/vEoP4cjg3Pqv7xzDUa+z5ktQII9pTVefj5PEo89k8J3T4L4oafxOaI3qc+otMxdrwOp3a5XHtxEJgx8woKhr4gLiIIv042UfhLsf1XSumB4K6p9yhi/+o3xkq5tA1LPnxHgZJ44Mfg4e7s+Gv8WEM8YeqOE+h/KXQdx1UHmsS9qQGq9u73Iuo8RwfpJC4u/Ovdzvip348IvbMT8PAaYPa//DIw+zstNQbDtQ8zcOovWjABFHDCUJ/lWudaWA5gsYCjLRaPx0PYQXzwyzh3j2Ck/6pjN2hxkWIPF0r+xCletGJHR/50/P6AccIPS/bQbamdN8XPjuL+M012Ws2jPH2m+04Cw/CsPXt39lik8ycu+AkjcNOxne7vnQpY4LNpE4bfyuf+oUGnKkHwY+oHyptnw6z+pqbhurqysncXLVo0PAz7ebyLcCfw6xH8+q52T39PDzwSLH/dcBNl+EO7f4Feb4hL9lPNfqbCMF5+xbYH2b0+cVXfNN0RXO1dwYKfDg+pad8P7VaKC36Yzg3wLQVbAO6C0lKqyh9uCyhg1Md77ZHawQIYF/DtBm/N3v0/TNlxyP6IEc5IXVNk0rG7zZlUIhj04Dpor+9mSjvQX2UkB7vpq/69CNWPkgX8dA8ly/Cz1GQs8hvpBVB9990ySO3GsuFZHrg2wIVu++uMVqCgGnGoH78B7o3arj5g9+uR5s9L9/o3fAUqOa4Z1tAG+OfOw3RuN4IWav+VuqkYXxgHRn7YvXRDbxlq+IqUxef3vs+rHqItwEoafsF+bBDi7N5eny/929dWwHXvgnSfiXWc7zUEv4ntHURSftWJ8+qO8Fhvb/qCTz/9NMyf9AXu+V6JY4I3LOdgNPzNg5RVAOF3026/NMrDp3+TgX8x2+v3UdzwQ69f+3DduzBk33Wpry+IVlvbyDO1tXp92dxZFqjXw2ggtAqLPvwww6i3hmq3jPS1vQxWsK2v79JorRWm+vv7amn42esX0eAvQDk+pKD38BCBDo9rxqYgBB15/9Tq7TIGfnBLIn93vh8x5ZuciYafpmi29oZVOPvRmRVqJtvvwExGty9F3l61z46q+ApptQB1fzh/3Ge3nz6gVp/v8PF1v+jwCxR2APirGfirFcyMb6ebCumaB78n96wst6+bDf8FRbnwSDBWkZeSx/ytte1NXU07PQYDr9ufoaaurg1l8xlqaooow/9iGRzowAsRGjz9TcPDbQI+fyUF/3eVrMmdPGodgr0cngQ6HpXsj9w7lV8hxf8wZPmV2PvHNAAhQ14R/sd0BQIlH/BjaPiz+fAXQkjtplMnXuOXeJz/eNUqmMUFXvfNRCldJruJWHbI9DeFfZ+qK4729oZR4w81gp/N/OHd+OAHq5o2/HYNKphMvXJaJ7AODlK5vCkOBT3ojQ2/Uxh+hTj8Rtik22DJ2GkwRBT+wcB++0642ttnQQPP037xUpexC3aAwIfTvgIDVAF/Luz0FYSfo/6R7p3P7iGWHYEf53g/C+HXIf3nMBMzQvf2kgYwQ7JY8BfyrftClOcRjizcgxzg+CpT9uPZhfbwCZjxe9lkMpWyqLt0DND8SV+4dyYOPHasYjgDvc3ihB8YfiEW82cKPjcNkkFu5s0OBTEO9LvclHRw7mOrfhcUucLwk4kOT9VEUD8M+RTlcLAkib1nMi6GcFMxWEUEC//goAmrfwM87lFmADB1z1Nj1Edq/sqc5xjVj039jK02RJS4O/cPAaBp+ia63Z3oIW7vth936tdVViLhT435dAnDX1BJNXcRCMsV2k1jb5wULN1SA0t/ngnsjl5fRUXFAWwX0F6fsA8o/feO+XwkDqg+ucrEHfGM4F8tqvkL5WMpFGlM595PWAc0DFJTHFMUjrl8+HNzH2XDnyoyIYTq7RMJv3GL0Y9buOVwarWLipSGjAwgd8xQrBPLD5277QmB4S0oHlRTZxSH/zsdvxaXxh/mblth07b9MMWHhh8ndeXvRcO//gn9vg9o+CvRmEec9U3l/UiHH3t1YbV+vjD+M02wzYfdd6CjY6YdV/JQeaG7P1arp/nCpo9JgsCnx328Op8Y8C8h6fdc+L+k7btQKrsvF8UVzF+6HWk4G0nfXc0kikZk+whOdMSN3ebU0P3bGNXPWFT0IaZ8Sw1U5fr62tp+XlNj6LQ80WRsCoLt4DFQa2dX2aW1GQZLjaWmDR3alwFMfwvWKC1dtYA9neGXBOG+fjNcnH5cLKB0U9XQs7Fjv6xAxk7c/+owzulBT2JOMFVHu33Q+13AYjAz/kD+QI/Ku0hjt8JIwzx7LL1DEHvk5Vd/ehxw/NIx2MAHagHQCYByu0y7T6o7Oux0drha/fFYOFKwZM+LF34mbyO0XsFM5ysn8JutaQ5HmhXDH8Lww2PelAC/ShEF/rKHO3M6P8wp2tC/aNiP7D9g+dctGu7vb2/3G3vW4kJOA6wCUV4L+ssuZbT39EOzHxyoB6af39/Uj6p7odM3Jd8qAj9q68ifu4vuuKapgXBR3zkkK5CxOv6SQt9Pv0LP4Qc7dAXs9O4hF6wIMwOdUCcwyhfAjzFYLgS/6b5pwqRPCng67oO0bof+gMLH0WQ32PMj2z4TmHzpdvtlCv2Zl8fCJq5RieDPEoX/dhTK4woA5yAT1zWPOpyMVyiNcIXufW53NREEoU8a0PymXEXDenYWknC6h0KlcONxLrNruFP3gOx/GNj97T1+o54y+v1ogbvI3VO7JSNjLlwvZ8BI8JZQPgzultVB7wBMDBmGzYDAocDs65vbxU/1VDI9fVfvoZttcjy0OjKc/VkX3yG0l+T3Y0/AVOQQTy/gmI/AIsQpIjN1rPFQdNUQ1dTVHin6SwUK+zk1M+qOs74xnx26fKA/yI7gt5fuPnD+/Mze8BjV6/OsKduUzQv9w73yWFT4IyByfM/y7YXYk5kp7r55n9tRvZmCn6j+ik14zCMxCd50CBO/040nKs2eVUSN62Tb/f46gGhtV9dIH7Dkg0GY8dXXt6WWiHw9LPuAlR/gb5kVqIB1TT1tc8GRMOOrBhw60gVz/Y11fbVWgYgfBf8yOlzLZH3Be9tR327Mvznw34mdPgT+v6LGpumMWk+6P6KqIED+rGpRap9R8H9mj/T3lPJy+wTkf8fZMGz6hnzCMMJvQuz/QEe6LzxG9fs/idJ9eWofwN9+tzj80/dF6P4Kx5fsKr71biaoQzq76d9zgk2yi3h9qylfYfVBnAGC2cJ7DoUw/JlkmEcb6cHAUP8lAH9TUw/g7mRP0LacodMza9GwUZ9vDdUaAZGjrh+1TRs8rFY+FJF7NswaXtQumOe/8C66obusQMZOyUb39mD2/VeXjleph9t4VrgIlvsRWv9UyZvZrquchsTCFy4du1IU5Q1Xkller/h4yThIN+tQ5+fnm6PugBXfpr/xxn2XL78Bl8/nGwNc48e7wS64jFzU+ep7w6bSQo7LBxF/aXb4IXH457t58KvIBBdmXlMm47snrj79RwqFkwR/Efy4cxMu8zAvSIkCf+5GJ5nlNPsXHh7113Yhux97dzgpnbDcs7OzvSmUr384AzCEl2vz82svZTyqxNYBy4CAPX4+7PTAAUBC8JNf/Y972M2YaRK+kyrs4Hf7xQk9O6haLgz/s7yBLTKqCViFy8Wv86msJMN8Vj/GV82g3xZF82MwALQq4AJ/D8w8jVmAyU7Uhk+PrsouzY6w+aGkmCEO/x8zGeZOVDxVNSepI3SVnstA2frWC6pcJ5H0+d3V1Hh37CwKkf7P6wXgh8O+3T8ip35qLSewC+EHdr8nosUfrR8YDEDb87c98ejajFpj105eXXdREZniigdA+KHdz4sqGahJbjO2ydhZ2bpK3ZDLtZK065jqWgmsua90zNpzDGXe/3UIPjh2zOU6DKE4vB+9yGwS3VfbSOQv3QVfwR4BPAD62Nvk1P/qi4Q/7IvB/YXEwVETbPvZm05KPE9HDoQnvsFVq8Xhz/oJS7YT+K+yU7r03akM/JuxOhICCoPTEQl/CMOfhuA/KEz9CnqU04sWHvzQ7s8RnMNKynosljZ/GZD2PUbjaN+jyhzRFl4w3s+DHx7hoeY43rWsgDWCe0gHVHuw/kpyfIaOVMKlg7qgy1VZ6XJNRfBMdVWi4464cEu9D/aDQ/azBvYcOZaOkjIq9kL4SboAerly5VZ6lo8pAn6T6YRaHR/6sOMP9AabcK8P2PE30p+E4Z+XFQX+X0fArzgXMrP0ztBBBbe9g9mcArUBCv7Ngwo2/NbNBP4UEfgHKQxe33mGDV0fk+itxK5by1q0KFMeEfgsoACUGf39s3I+RB17URAAZQbAoA/QABH5Kz0R8X74mbOYAc46Oq2zQLdt+9Rpzz///Gu4uEr9/LSK56e99jx8Cv559tnXnselvc+T9dprK8jj116bBo6YBtZr8M+056flU0c+O20azP4h7IWa5QKnuZgiZH/27rGOOOA3k34O9jFA/Gqi9JtEpjras++IBv98N637qyj4u62M0WENHUTN+VEbB/y8OcOtUFEjXfW7UMAfwv8Egn9XJoZ/l3Cyl+JReozjnw1C8MMkT88GaM0j6w+Y8k2LmNzPD2v6gF3YDjSBD5FeaPC090ODD+eFo5ZQVLx/S76eFzlaSP/q20hWJgrJu3ZUVKhZkbbIRfVYYz9Gw13UZLQL9db8J1mfUTGVUi50R5g5fo8JlOPYx47GQ/1mAr/dbsL7bdpxk8BgP0j8pt3Zy6PB/8dI0+/RN3/2DgD5/gUQ6i9TU3EQOFfhvEA7fZww+IvhP+igirwQ7Nb33NV4oPeggjPYC7V1K1cpmBHeL6zltncAytrDczP6LlmtEU1ErNbavqDFcOaMwRL0G7vWonoeS3AEGoT5ej0nB8la29XW9nIdP9O3SFnzFH3qt106MptZp3Mdq4hX9Epk0RUuEhSu/IoZ4b3cVxgR8TcBJq6OoffxPxs6gO3HkafhwG67YE9/+Nf32Opo8Gf9ZXEub+rKpsFMAOA7C+aagV6fVu0glQAK50dE138CIu7Emr9+PQ0/8gpY33SjbAEB+LFnmJnhO3uhkgO//xm9vtZoFJwbYLWW1Ta1GyD8XXVNEH5D+zDs/UiCQJyWIzDTv8yaoreyq8GB6Gdm+K5eRrValumGtleoJwV+ZCkSrYCBf0a4kJ+SD7Tz3vTzoh/z5LQF057kfkX1ydNAzy81oQTQiqM+u3hvB67VHwH//MGIpCzFJxD+n8HAzzupCmzVQ+5OvHowyFOeuy+FMgJpuwDBv9iJMwXvH+TLfjgGmDPA/SlWkr7hotHYxUIS2PVG2KgBLGjnW1GczzgSXBv014201QS7II9A2AP5gI6qNZYxWwG2GWcne8FJf39mhodn3eaqpIy+oQ+mYvx5rB1WUVHPqNmPyEHqCEHBNdIA88c8pqDyqyksEvyDcEfne0W3oPpEGJbw7r7vvvv+79MzZ8788Y93h6GHxx5+A22y073i5Z3hU59Fh//z22F1D4f8Afxmszntp92wTF+B4/aA/omjJ/9LBD+J/esv8OB3O/A26R4UUP2YEa5I95/FMsqA4ddHoWcOPbxlQQqs3Om51NMz0jd3bsrDK2C/F6O/J9hU57fApq+QzT+zYO7cPtT/5xI6bAuLd/Bz/WY9xb4IBH6Ymrtn+47DT6IFjOrD5O4EFvgINfhzeOpe0gZCd4R9zZcXCg1tCYuTP1Dr7TAPcBVY8+YB2HvRAAe7PYw25YlTYbvIPE+wq+5YHR3+rPmZTicPfuj0tz4B3ThmKm6rylU9Qco+UWZ/+SCe32olCr6TpAePgm2CQj/dg5G5BE7HTzin/jMznsMTNBrnGsusRqu+a2RLF/HywtAu7PNpNY6OzB3xG2v1+hVW/cNA3pfV9bf1bRmF5YC49ytKA7aObtmypRaGCKwPz2XDX5RTs5Bz6qUuJiSD7HfXnv0FiVrw8+jakQLZtikcDB4z8eDHqfwnRcn//HEfJP958+atotr/hn2ncN+/irO9nAQQXsRvjE/8EfBn3Y6G8LFycxTVQPULZVavhzWcNIiqq9ju60bSopyEfGrp9h6OzTgTQOHATZ4HFQr+UNfFmdM5Z54zi5W3bzSifpyjW4woedMImX9t1+joKEDTiiI5IyNbapEQyM8vG6lpqjNi3GtrwUG1tSEr2S/gsdH48FwCv5I7xI0S/lMY+CH+0J7fj/Dfvz9R8NPsZdlWzq9+yMSDCWZym8aOrxCV/p+eDUMfH5rxAotATKZVR+/FAiv9cq/dJDbNszB73isx4Z9e3aCgkjwJ8wdAj2bu+wh16qe9gTje9876TZAVOPFmyD/oQK82OBUK1NoZCAsnChl1LwFio5wJJsNUcfdP+Ke2UC5bA6T+uVug6geFeX87Z3CDxwMnd5WVPTN3CyB9a23GXD/K6Oxp5zT9gBPc/Gjz+EfmLtAbqRohaAn+mnfqpaQilxrGx+3pySv7lxXIBOpBhSc48DpFPKjbxrvidz22iurkScvoUpPdB1s1q8+f/Pj06dNnD/DUUbX602nTXsPr00/P07Hgj8Mo87+wUMjpYwr7lmfFhP+PtzvoiS0YqqvWfOul6n1XsZ5H+QMyUITfnOpG8d3UEEn8wAo9sOuQ2Z8GTAR3CFUIRMLPI34g/RfS8O8Ehh+kX2PtCMza4Dn9PUDlH/HDYT1bHraGMsAuMdZeCkIDgOPw84B3Brtq4QbYssVqZPkVOJIfXYZl3AL/6C1+GTeBjNXFKQr89PtkupVbeadevorq5MoKzdh9b3SoVyy4775TY7CA940THF2Qo3PSL5w/ccqHC3yF0AeS/w+rY8MPpD+cwMzk9Clgkf85t9NpBazesZGGH3H7+/fhnD2UEWTu3se0hISgw6oPZwO6972CE00AO8H57xGnnr2WTGAwtCM3j799p6WIHtqqZLt0i+BUb9ivG6j1+romDxURLIr0EBf1D0NjQf8hEwP4c+R1cOl0NPrIPx9tsFc8S0eiSe/jzt/fRZz6bl8EYMBys//4wEwTnMdCKnh/PLNDxCGB/X4V94YjxwByEz1mZEmAP+v2xQ0qPLCBgT/V7XSsyLcC+KlsvwzkDE5xk8nuZnYZSK5iI4IfKgZYC+j+nq/6OVk2P9v2R+wZwF9m7GpbS9E9axQPdVuUY7D01aJUz9qgBcIuAD+JDkHLUG+FGSW4FeTCFyJOPWPp0IM0raJxiwmCnwkDQfiHlkaI36zlQPt7vJDnnIWFnKZseyHDysfCJz4V90ic/xbWgWB1oJA/1hF9hukPWZLgz/oJIFoVbcEB+K21qUCXPxgKjRKncHmuKnV99zuhzan48aHUXVazdfObOFtIoQLww74AqK7XeQ4Ij80XGijGX66CB6iqbxc48ws7Cfv3UP7aaDO4lUro7Rn2GKJOaiaCoL+fP72VdyGO4Rmb3DEsCVqULNHtFaDArLupKbxs86+UM74Vp4GZdsNcEIEM8IqpP7ab2BU/EdZk9u5TWRLhn7/4EOP7VSiuAkXa2eBwftkdSnEoKPjdae+lpKQNOpAH55A7dXNoc8r3KFUYoqtQHNwcGkU5Ps60UWtovZuR+/B1p+r2zwXO/PqfDWQ2mweOa2WnfwmO+gH4t7VZDIac2MvApJMsfFHg1FunfsW07pdFH+o4ng2AK4NvWy1w6tXzSrOZDsyFTLUPT4e3h4EacCLSI6Q+CV1BpcJzW5EqCQwE02+lwp/1N4MO5yFk/MFa7kOpqamopf8FWL5fTlq8Q4xh6o8C2/kbHfv2uTcdIi3AYawg9aMLGw8BdU/RkPpRqvMQAz9gEQ73T+dnCa5fXzMI0rkyRzCHm2L3gnP6IgbCwSiRx9L2gtCJV1ekE/uMNbZRylRvcTWfkzkIPlx37Latgj/6d/PCJk5Xl0Kh+as4Gmz3+Y6epINSMNZ79qgP6wuFkWndFCMJn7o7SzL8n9/uoGryIP4N+zJVUBw43EydLirydztg6KYcdXHOzHRvamDlCTe43W6FE36KwzGY6XCyqB/meE0XRj/rhVlKRoJzZ/nxGQGjBYjCH/Fk0Yeds+bcJQj/K396cKXswSgT/ca7D+j9sPLBKSK/evmYXaino1CrB9Mqn+/yfXBoI1j3Lkh/w+cbMwlObGaqf0zZprtfkQ4/UP8cThplZ8PiTTDGp8Ckj2a7kAkPuXRnfoWTlHbj1yDVAwUAZf1CPrGR5fJROR2DYugD/LEeF0Po00nhSgk8AmWRniFcJThH9NTf3blnf4EsgejTjiScN773O9FTL59nZ+FXSEmAwsix3qjAG/l8TCZm+EM21csjEv7Cx027Tz12V1Y88M9fTBO5qryhfBN07ahUDeUqONmHFPGpMLpwGB8yFFGokCJxAL9qIxYE4I4CDwOi8b9d9DpkvT5nliGGIscxApXshv5RmP8Z0v/9udmip1793dJl0Ya5ShXy/HfhAQA615TV4j/7Dhb8hezMbO6QF+zlNeFpzXZa1SvExmJhttBcQCAyHpuRFRf8WbOrnbg9H4UYadugYDwC5dQ8FkVkFh9O96QO4haOOAf/PSvamtOeI0GVzxGfzimmBMBOX9OjnnpKuotd0CHjtHfnPxCmdn5DYBkp/4pG+8j3j0I1gh47TmenwkI2Wyikl2g3sGxT2DcjK074/zgd+X4bynnxf1VujEU5dZi9oMKFH/Q7Hbf/c9QL8eKrBioqr5SGv+SDLAtfiHrq1fe4Chi3Hqspe2Tnl2jqHmc74Nxu3Qf3bI166q0r7dkiobrIXp+FfN2A2QB2Jq+P2gdjy1fHCz/Q/zLd7kPlUhAXTONScAdAl1NG3+Lqv5mfFWM9FaTcvFJ5gJQNUNRpmRPrzKun7F22f6hAYJB7bMs+cmIv5T1AtL861qnvDpsEernF4AdCgT06sRepBKvumxKF3Ym/NP/2Bme5Kl7wy1lDAHELMGc5zRPAncV/iYl+1uw5C68lDnjG9fPcizFP/co9dw7xBzhLgl9wDAC5qxtaOuWV2Ke+w2SP1Polwi/aEnjevN/+blzwZ2X9KNPh5MztFSByflEoZ+QzPQoOa4yL3ZlPxAYf6f89FkPc5C84pZ0WDjVt/telnHrG3j2u/bIhmThPFxrKLmjxkyEOwN5/W9KvXn7ZZ+dHbKRiH7lLYGuo8Lx/ja7sRHvx8+nuQ/Q4N0H4+ZmBPFnBG//d0HD7dEnXIWv2iws940JfKYJ+UdGs/z5bEvyrt942pBMe7BUtmCdiLECxX/m/tkr71au3/sGEmrdwi7PGCT9cqx7KGj/80AEEGIBDEXWct2DPHhZHcOY2oGJeReZPpv8xS/J6IYPyAMSp5gk4fC3BDGnYk9Tf9G0u3TgNP/Ym0elkR/Zs2z5ltfRTL59nCuOOTfEweQEtwG4fCz8mavBJhB8wgMUORVw6Hz2jj6X1OZ3Q+XP7/Kw41l0vvjqLT/7jgl+pNCz88wtxoA8ZAAX/OP37VGrPkG7pbRLEPlv2/MFkMokRc7ZEHRDGh+zheQ/FPNuU2F/o//lJteMQFedVYQ+PJI2wnEoLVTgdmYPxgY8ZwPQ2S82E6B6y/Zrgr2fHfeq3v3DB2qxKWbx+f5bSV+k6tvcfZ8R96r/71+M+E5X4kV0Yv8pXWlpq7/Udf+h3WYmAP2v+X5aQPr6MRJdsEKg2Quev4/bp/5wV/5r91Ks19Fj38er7CyUo/AIM4J7bjugKeC2/JMFP3+qW3RYP32fO/dBjYRMxAOiWffEJA3v4jt9KOfUUad9o+k+qUXyHWRIsf8VGsJxux+BPfzQ/a7zrrq6+tZxsrxiqH2ubGOBYn+mzx33qGf9497Y9lTKUBiSTijxK8AB846uVU6duHf+pHzq+apXPFOHZK4wJvKnX5/PdvVzieSTCn/X57/+yxCkF/nJs46Fj4BscgPDHDz60AV586tUMw7g0vlkLn4tL5ke64qbcVqmrlBXECACzkv8K4OEA/WW33fanravHf+bffbZ8HgoDkzbeYr5drpMXRgR98+74rWRtY0ocX+nz+dP/4yeZmdXV1YNuCWtwMPOn/zH986wErLte8I+0tcFe3bxl4C3q+WCwbaTrhbsScOrVr0z5xy/S07ft2eNC2oArxkpPT7/7/5uRlZA1Y/mJ4z68TL5e4WW32+ENOujy5TfunhHXuafE+5XAHpj+N2D96C/c9SPOgkdMn/95VqLW67Nnz3nqv//iFwsX/luM9eqrr/7iuefmPDXnxdmvJ+TUq8EO2Dpjyj333IbW/xJc6Hn48j1Ttk6E6PnnXv3ZZ7+d8tBDdzDr/+ct/BT4+9Dy3362enWc556SlVy38ErCn4Q/uZLwJ1cS/uRKwp9cSfiTKwl/ciXhT64k/MmVhD+5kvAnVxL+5ErCn1xJ+JMrCX9yJeFPriT8yZWE/2Zf/29JS31JVRL8WxL+khbv00+/9XRxSRL9WxD+kuIFAHzwz7smCf+tB3/L0289ABfAf10S/luP+J9+oB7cNj7wwNPeJPy32g/+n28h9MF64OniJPy32g/2Pv0AubfmaW9JEv5bFv6/e+vp+iT8t9iqf/qBqiT8t67q53367yjZ/1aS+d96hp/3AYh/1X994K0FSfhvvZ8MLL8H1vzXB6DjpyoJ/y231hVDn99bbz2dNPxuyZBPy9NgLXjr6TX1Sfhvwd9c9fRbC94C/5JOv1sU/gX/F+D/N03Ir6TYptHUJ+G/Xqb/W0//6ukFxTcJ669q1sjz8uSt9Un4r8vl9noXANnffJOEe0tscvnX8jx5niYJ/+SvxjVI73/ae5MI/pJAXp5WrgX0n4R/sum+fo23+S2o9hffLMGeRoA+WBD/JPyTbO95i70LFgCt33vT5HnM18jlBH65LQn/pBNbSUnJukbi62uWF99or59Grs2Ty1+S52nzAknV77quYk2etvXGfgWbDRA+5v55N4T4b134q6C5NeC9wRsQSX2g++UFWpLwX1eVG5KcNnADVcA1gbyXBn5FFL8bFH64ZeFfg/jujVG40FqnAahrBzDr15Qk4b++nBfJ3LzADWP/Goj7SwB6QPyaG+WBvNXhz2u+Qed/IKDFRp/2a7kmugeypFkj1zR7k/AnHn657caw3TVy6OgFO+DrvBi0X9KqgYahPNBc9QOE/xsYztIEwP+tLTcT/M1Y6ObJb4jS1RjQQpUPEr9c87fR0cf7VKv9TfEPDf41NrlGq8UXWpsX0NhunroqL8L+Ril/NiD1wbnleV/LfxkV/apW4heUy7Ua7w8J/hLvFTn+4hh/eK3lmpslyt6CeC/4SprGG2HzaX+DrslLA5roPLEFSQhM/nLNDwf+qmIN3LFa4tZilqb4pkiwLKGY/40wuQOYHMDFiaH1ZdnykJSAlxHQzrofCvxeDcIdurQQk5OzdoHtZlAC1mnybpi7FStzCNFY/BwGg/K0eJ9q5d4fBvxVzRptnpb2Z9OLsLHAzRBs19Ds6LrLHVsekYext15AK2eu4A8E/hLoT88bACxrQE7/Uvwb0BNaTfHNBP/11kaKKbLQymPKQZuc4qLw//ofAvxwd4Pv+ivEtijcsQzAQizufTwZ2sIVmiWtud7EP0DoQYIqX4+sQ8w5tYHGHwD8LVfytDTFQ3OvuaWk5Btvs81GaQAwtUnaNS/x2qDbAC5ba2JTdJppkTQxx1+9d423pSpOtoOtDilaB9T9gOqHLlzitZTEw18iZ4Q+AJ9l6LVoNFCRga9r82K7uataAPJ5eSwNQqMpTpzW6M1LhPAHvwlatq3S68XWBKifJMnkrNcMEC1KfqX+5oe/xMaoeHmB1kbexaK1mFjulvpmaDtotRy1Edg+rYmyG+sTAX+xZiBercxG7WaJQqe+lahPk+E1TTT8ja1yLdqugM7lkRZeow2xPQhqVMG3xqbBBg/fawCe0CRGVjcyut+4zeniAPmSWrlNImnWB7RxGpz1rQGgLGtaJ8Nhmmj4iwfyaObfLCCrG4vlKL9NG03jRspRxKK3QoLCNDT841aoq2yIKaMNINV5bKOuTxyZJlX19ZNknSQY/noN63oIcumqR2ByC1JlRC5YSXOAoXl55C6AXtBEMABaEOWN15xeg3O18LcMSBJKUDPCSvGNSzSZPPg1+KchcBvFlAP0OsxsF6Q6b4AYjNTS0nEDajto5YlwHNho+Mf7Yc2c/Vkv9S03NL9nMuH3Yq0W0sQjJdGk3wAyZVoFlSkKZi3GXj4gp5i/nN4C8gQ4wIoZL/Q4P+EfaH8M/G5SOFJVgBx/o5OMJwV+OcAVO/ii+XWbKe1AgF96A3I2z5cP5CFXEUSeDh8hG2Di9L+GFidXxss/2EqJXIpiThx+edqB2IpcVVVJi9db7PWumbz20wmFv0WDEYLEH03+PULkQyTX9WrktJcQfRJx+tiuaPBVZkwBzUTtINryG3cgtYUtoSTZDxotifVpYil7rZoATgiCtq88YJucguSEwq/BjB+oZo+URGe7pLRJE8k+KFsfegY1zfX0vi9padbk5VFKATxuoi7QEprJjBf+Kg1LR5XyISVyEv2IWtPT6LVpWPYO9SU1zd/c1PCjSA/KXP06uh+10UY4fID3Qivj5RPIDKry2qjUERRLmCD7r2IM//Ey1xasxcIfLSkVp5k2XaN5TuhfybF6UcDfexPDT+lSgKpjEGYzqW3hGfBVNmqrB4RN+yqvhnEBa+UT5IcMiY0X/kYbTteTS9yLNip2L6omrmOsXi0bfC11XVpuWvg1eS9JDKI0BrDlz7O4vSQcqCkWlaMt1DsTEKnXUKHUvHGLEejkRJxfkiu6njpjQOzjimmgBX0e8EwJTU5LIPwMM41drfoI+XlcmkG0pNFEDZ+00GlEeXkTrI6w0R80AX9qSTHQTIulfUBzjASjehsV25OTbcCydentYPPelPC30F8wIEFOyCNlINCkJOg3Xor9Ax1jYsazjb6m18kFoyFZLyJGixc5ELRa2u3FUnQmSQNIIPzNedJzp1swCY/L5GLcNfLAxOHPu37ww/RCbL0KMk+g9yKHyAB2cAwAPmhr9rbU13uLUeRbTqsBiUv6SiD8V+gdG1s9aXwEM97xwF+iodwGE+yJcL3hL9YSnVWIPKooa4gkdgMZWM+RMTaoE75Ecj7rbz74NVSGzyMSlJNHCBscJ5uZqLeewE8pV9en+ERD5LrWK4i+Fmc0IHw1AlHt+mbGIJQ33oTw4/iXJI5um4DFvS4gNVOjpTiaGslQ//WBP0CSvIR099YBKhlSLmreAbOXjqdqbkb4MTn9pzgoeFy7OEDZfjF2WjM4sFmK6nddCn1KqGCWwJcuJpFj5EIQV+1oy1GeIPU/cfBX0R47KQE0KvYxrgtfnCcJfhuMEwQkwK+5LnVHxdSmjdyRa7C7nLg7o2gif0uZvQkq+Eoc/I1xZc4S8218bHcNw/yjbJ/iAIrEiMdhf3l9Cz1sRLBHJgaUaOg4eV6MSOaaQHyp0tcN/nVx6WNeQnjj0rnrGbeY+PtbSE5RaxQz/CViTE0C2PXeekEno5BHvBXHSn41AHS+WK6MZmz6JajeczKo/1/igH9cFkyjPLbJ1kjFVqPBT4pnE0/9QEvPCzQ38oWjVvBsLQNM0VdM0sG+Vcj9q24q+BmfrxTqb5lIluU6xh1eEk0/QK2TbFHg/3qS0u6qbAPyX+Vx1c5vRHOLNCT9Ra61SfgmxXlyHFppuangx3l+UmU/Bf+4JFhJXuxQbewKzka6uVLCKw69JBBUwuN3gomlXuIPAMdLuXIwrP51ZLzkpnD7SE5gpy7G/zER2R8lurCGYrXi36aFtvsSXj9hIwmvxQK2TgTD0lAxzIAtnuucEJ41CdQv/0+S4EepTLwtXLJGkiropVU/TRSjLhYvKqYPSbTPl5aD7K/XKsKwvgnkEYefxFpD6qdpbi74SfXSS5KUEi9OCWT/hjUaQDQauQQsWunop5heVxKQU1m43pjiIZBos79F6JNtIsKoNd5C82Li+bnJ4C+mI34SmGkzSXmkE/a8cuKFaZW20eRRCzRsdFKA+EWV3N+hpGSNt6WkUfom8VK1Dmy+QjFHjZA9CNFskX6d825C6q+HQ0mk6n40c26FV7WkFUc0tSLhMN6JbLGq8xppD6o2IK5CSUnzL/H+En41WLGo0Uit4/PShsk3kfDbIkW/1G3Phf8mk/1VAUoiPxKbUB7BudywFgwmcuN6Tq00Fhi7PuMKky7RGvtTvFE2WoBk2n5Nsm0lJXUVyynesyZSH2iOZELwMrSWxAO/PO+m0/yJvgv/xY5HaLDqR1m82AKH0TBJnINK+BG5AmvkdEKgeGQ8JgvJatHADf0SSrKhW9TYiqUARDWz8UY6RYsjrhpM74ijobttIjbzJMJfTHfwian8lQRIuhZiq6TqEd5IYIH1AQp+kVy/Kg2TJqmJ9g2iHtJYrIFOATk76VYrrTFdK12LVh/pq+CTRksAZj3FYXsSZSEhRYKJzfOHP/prKc0OikneEt2yklwwKSyQselsUQwDUivijc37hflNI9YvtS9Re5rusTNQ3CgFfsTNSiKdfhFAF2viSt9u0RCfUtZNBn8WSVYDRBOreJ2u5aK7wKAcF5uE+G893T9AJDhWEmAqQcUjgjSHEA6dlaDcq69ZZaV0WrB2oDk2/GQ/S4E/a11cYc/mRIYpEwp/MV3yGKMDgzfA1MbJKSUwT1oGK9UZSdTno2GyZAeKo7ll8T4S/pQBujvVS0Tz0w6wGpNKg5/tAamnpMcE0/QaNfIYfO2Gwb8OXtCvMZ38S5SE7fpHsI1HuD6mLE2rpNSPZtq3LCJhWPVx4ukAVRotpacKahu2VurlrwfAPtMEUIUx3WEvBrNuFVArvskjIqklESQmT1CKSmILvFvpame5XLz9fMsjdNL6S/h6viQPNEujinqNnOoOIiwpWlhVl+K1VK15FPyC6mOznKklveItqcqq+ltcfCUnrEcT0wTiw19CfV7LBIkfT/3TJiZKmVj4GyE2X5N+B8K2TBUcT4DY7teU2IfFHRKTvqqYJqfCxF9Cc+28KCHxRqKliAzPxC1q0BGBB6jPaIQdlvDei5VrQ8PPwmjdRDvJ0BsTT30tuQnhh52cGZ3uEX7FTtU3/9JqYzfqg///RmOT7sDQaAcoshTEtjHALoerj2E8iE1zoFLWeV3EiuW0vIqueNEuhTWRTrGJeWvWBFBGmFx782X6ko3PtOGRD2geaV7zTUlJSX2Lt7jZ9sgjWnZ/BlTQlCfZk4r2PsyGz0ON44QrPK6wdp94BK2Fmpwq3FW3GKYBIYOPR+ReOo4UvcBEI+RQCiSgh2gJ1VAgUTM/Ew1/STONvjayM5uc06ELquZxjS8stiHPoFy0uL9Zw7InRa1IzPpFm/lXwQA8TsvyCrHe2B53Qfd+AsL0jTaqlViiBlAlvKtnvYbq5isXqVGmNXdt3oAtHpMXFfcD5o86RgphW0xNx4o+ok2TN0DsDWHiFzcbUS0OkSzi2so/y0n8ollgT4y7kVAWqyFowtqCJb6nbyNJRdfmxVjggEBxvOhTnvd6EcWD3lviaXM2pq2qTVjyU+boOmHTVqg2nfM9SPiK276pVSTgK92sbtbIqW4CWTct/DB6Cwl0IC8q9eMwVzycP5BHxwYEWT+qlcgjVqFWNHm7+JeM/iGi9keJWzdrY89cbhUM7VIpSuNuSlAsT3xdwqSMc4AFFnlRqZ94B6TX+FTZNBTJijR1XEOKzOTRszyKNaRQVszfa4uafdNow/Qvl4ueYR2Vir1G0BedN76mBFUaqjtAXgJnfk7OMJdGANaAXB6D+8fRpgC2jKPlusYmCCtJH8NuebGP9tpYlocgEDEigXSGoKhh0fwbvAf52kEgVn5iDHcXXfqdwMTkyRrlVFWssUVlAXGxfoDtAP1RggmxrTZ2CElU7fMy7YIB+14nuNGol71RaDtKiuB/piJOxcKKmzb62Eax782oU4msSpjMOX5rWjVyDacVI7dJUaNk0rcxbcLlQnIfiAbWxBvxfPliDbtVjqDNaaMShcQSQOkGPcL7w6shxkFEFkkxFd6Im/tDhyPTgnTdDwN+4uOtL/mmpGTdunWNGi7xS3X3VLXaKEcvCgu2Vgl4Q7Rs2reJXV+wSbR0C24R0RMzAZSq0xZ2/Hs1lPpRLPRG+XjMNq+G8nbEjjbdZPALXFj8O/5BGg00FlMzAEk7zGJRg4/WjK6IKk95zDQhjS36txSnUcqAF/gugAu9JBeNyNmoxIH43P60nxwxtsQ2drx+8NMOS6h5S6xoQa39WdE3QbXnCuUPIC0WbaL+KPo48QJZhkdFzxPSCmAB08OwUaGV/9Ir9MaXYPqAVh4P+ZfYNKwoSaLbel4/+AMc1i9B/W30agbo5FHiivEKKAYasj0QWx9oFVYpGovZ3TK1ouHyb2hfZX1WFO6PAy+c/pPr0PwZ8mUFeQsO1ubJ4xkbXRygciLgOQOJrka8XvBXXdGw0Q/E0l+qvBoNL0Ag10RSTUlrQM4a9gVg1YjQEDMPD/0RCwW3SGj1yA4saJq99SUl9d5maqYTjGSL7W6qnYj8HyT67L2BACvNUH6lOeuHCX8j3UgFldT+Mrrat85rw7F1JstOkKJKiknaI2NNCNJVYzM1QAonl8vFy7roCo0o2TTFAfrH0M245Jx5QyLcvRHlDmvlEqeReAMaLU360czZmx3+EhsLohit+BvX4AnHzEVFk7IilZ6SVjmr2bG4Qwj6A8leIlkgtqrYnlVNVCWWOas2Ip75kng4FnVwwj1cYmm+QPRpuOPPNZMw+fi6wO/lMP6o2mt9s4aS9OwpfgPscZBEkxtg5YwQR4yQS6BeE2B1RoXFWtEkb7GU9vwwssgaLcL1a8gH/kG0an0+cU79BjCgqAlO9c0a1kQbdBbbZMxzuB7wQ58dy/8nntwDmDkZ3ENGOtC6FL+PWQmcbUlGm9MqXWCN0EeyIkx4fGRUvuuN2TkA2WLaAW3EfDGK/qP1XMM+RaI4itWLwC7RvOl18rwfwDQPEWdLQM5qwi7usoajG0lQL48z0QXoV+si2TlKvWWJFKHScE7/f1JIEp2FevOkxGXXBbQsX4RcTn/TmNU3rXmskTSRmU5VJcWtNrZrkqRNaIonp/fcpMNfggyzAcYl5xUTEBpOOhBTXxGIGAfZouE7kuWCKv86jZy9maDIbY5hcq+hPIyBGMqMPE/Lj2gjDhCjBKixlbMfUdfm+pJ165D1wJ5ZzLixEtbF7QbAX4w9bVrKdBVmvVUtNrk2onc9jm8JFIxoeGoXTAIS2FX1eGKsnLEfYmtPuFANfNFATG8kt0CNRKNisugSG6M35PFz3yIGluLwZeukdR2dXPjrbRoueYik9jHFoQyqSPMTHOrSSDVCo/8KdsJstMmZj4VVtBopFYTUXM5Yvf6qvFRiAK2gBiQVapYMaOXCqVDySOjRj6ufPIAmE37kBM1jGW8iv6RFwwrDyhldTh6h7pPjGVGLP1aYpRTzOIm0Nrg2Mico9qiAEi82ULG2GpA8YxlnrvDDoHKR7XCleTIbDk8e/FXQJ6MdoHIjYWafiD/WNsDSnOhpjZrWNSLqTv0VinqQomhr/UbEOsdeAdIqVyI69djklBaVRZNcbDaNrXhNPKqZLRAjC4pJ67JN7qiBKZNJ+cQyIz9MzNPRzE0KQXq0RlNcEi18QLvc8myiEVANnfulFZsMJogNFhneybzqLZpoE8rpB1Evws0Lf9UaGyXemKmMtmbRayHnzCzSaK7EGI3UTFtO0agDhsnxgYHWOMQnCg8MtE5uk+9Gm0YbPQk6z3bFO/mNxicBfpbjjozfRplx4gi00AoiYKWt3hIJCMGoy5VADHvIFoCd4jS2OC9jC2w2VD/ZF76xOKARTYWWCwyx/EHAX+UNkOSLr+Usn6wmljn8TX1LS32JZC2nsb7+GwkHl9TXj0dxarwu/f2zWpo1AS3HzicczXvdhrsnFv51xQFuYBX7WjVX6rOSS3CjeVtRZzMUzgar2VtfdT3PPyWhlH+Fzc4orU+r8SZxjnHlGhurqm7EiRM5xtEmZ40clFOx2EBrYxLfm3UlDv5mbObJ6eiOFtZ5aYqT4N8C8Fc1Mx4Wpnp/sgJVyXWTwV8cOXJekwT/VoG/xMY3YSfbXZlcNxP83MB3wOZNEv4tBH9VM5XkLg/IbWuS6t6tpvm3wFwVja24Jcnzb0nDL7mS8CdXEv7kSsKfXEn4kysJf3Il4U+uJPzJlYQ/uZLwJ1cS/uRKwp9cSfiTKwl/ciXhT64k/MmVhD+5rsP633pTQrsRBWqfAAAAAElFTkSuQmCC";
@@ -1430,7 +1510,7 @@ const QUICK_FILTERS = [
   { id:"استخر", label:"استخردار" },
   { id:"کمپ چادری", label:"کمپ چادری" },
   { id:"چالش آشپزی", label:"چالش آشپزی" },
-  { id:"_thrill", label:"بازی هیجانی (لیزرتگ/صخره‌نوردی)" }
+  { id:"_thrill", label:"بازی هیجانی" }
 ];
 
 const EXTRA_FILTERS = [
@@ -1450,11 +1530,11 @@ const digitsOnly = s => toEnDigits(s).replace(/[^\d+]/g,"");
 const isIncompleteMobile = p => { const d = digitsOnly(p); return d.startsWith("09") && d.length !== 11; };
 
 function bestPhone(c){
+  if(c.managerPhone && digitsOnly(c.managerPhone).length >= 7){
+    return { num: digitsOnly(c.managerPhone), display: fa(c.managerPhone), label: "تماس با مسئول هماهنگی" };
+  }
   if(c.phone && digitsOnly(c.phone).length >= 7){
     return { num: digitsOnly(c.phone), display: fa(c.phone), label: "تماس با مرکز" };
-  }
-  if(c.managerPhone && !isIncompleteMobile(c.managerPhone) && digitsOnly(c.managerPhone).length >= 10){
-    return { num: digitsOnly(c.managerPhone), display: fa(c.managerPhone), label: "تماس با مسئول" };
   }
   return null;
 }
@@ -1607,7 +1687,7 @@ function handleRoute(){
     const isMapOnly = tab === "maps";
     if($("#homeHeroCard")) $("#homeHeroCard").classList.toggle("hide", isMapOnly);
     if($("#homeFeaturedSection")) $("#homeFeaturedSection").classList.toggle("hide", isMapOnly);
-    if($("#allMapSection")) $("#allMapSection").style.marginTop = isMapOnly ? "4px" : "26px";
+    if($("#allMapSection")) $("#allMapSection").style.marginTop = isMapOnly ? "4px" : "";
     renderMaps();
     if(!isMapOnly) renderHomeFeatured();
   }
@@ -1724,10 +1804,10 @@ function cardHighlights(c){
 function centerCardHTML(c){
   const isComp = compareIds.includes(c.id);
   const hasExplicitCap = /\d/.test(toEnDigits(c.capacity));
-  const landline = c.phone && digitsOnly(c.phone).length >= 7 ? digitsOnly(c.phone) : "";
-  const phoneBlock = landline
-    ? `<span class="phone-inline"><a href="tel:${landline}" onclick="event.stopPropagation()">☎ ${fa(c.phone)}</a><button type="button" class="copy-btn" onclick="event.stopPropagation();copyText('${landline}','شماره تماس کپی شد',this)">کپی</button></span>`
-    : `<span class="phone-inline muted">تماس ثابت ثبت نشده</span>`;
+  const ph = bestPhone(c);
+  const phoneBlock = ph
+    ? `<span class="phone-inline"><a href="tel:${ph.num}" onclick="event.stopPropagation()">☎ ${ph.display}</a><button type="button" class="copy-btn" onclick="event.stopPropagation();copyText('${ph.num}','شماره تماس مسئول هماهنگی کپی شد',this)">کپی</button></span>`
+    : `<span class="phone-inline muted">شماره تماس ثبت نشده</span>`;
 
   return `<article class="center-card" onclick="if(!event.target.closest('button,a'))openCenter('${c.id}')">
     <div class="card-top">
@@ -1904,9 +1984,9 @@ function renderCompare(){
     <tbody>
       <tr><td>ظرفیت</td>${selected.map(c => `<td><span class="badge badge-cap">${esc(c.capacity)}</span></td>`).join("")}</tr>
       <tr><td>تعداد امکانات</td>${selected.map(c => `<td><strong>${fa(c.inventory.length)} مورد</strong></td>`).join("")}</tr>
-      <tr><td>تلفن مجموعه</td>${selected.map(c => {
-        const num = c.phone && digitsOnly(c.phone).length >= 7 ? digitsOnly(c.phone) : "";
-        return `<td>${num ? `<a class="btn btn-call btn-sm" href="tel:${num}"><span class="phone-num-ltr">${fa(c.phone)}</span></a>` : "—"}</td>`;
+      <tr><td>شماره تماس</td>${selected.map(c => {
+        const ph = bestPhone(c);
+        return `<td>${ph ? `<a class="btn btn-call btn-sm" href="tel:${ph.num}"><span class="phone-num-ltr">${ph.display}</span></a>` : "—"}</td>`;
       }).join("")}</tr>
       <tr><td>نشانی</td>${selected.map(c => `<td style="font-size:.86rem;line-height:1.65">${esc(c.address)}</td>`).join("")}</tr>
       ${featureRows}
@@ -2102,6 +2182,14 @@ function selectMapCenter(id){
   renderMaps();
 }
 
+function stepMapCenter(delta){
+  const listCenters = mapSubset ? CENTERS.filter(c => mapSubset.includes(c.id)) : CENTERS;
+  if(!listCenters.length) return;
+  const idx = listCenters.findIndex(c => c.id === selectedMapId);
+  const next = listCenters[(idx + delta + listCenters.length) % listCenters.length];
+  selectMapCenter(next.id);
+}
+
 function renderMapSelected(c){
   const box = $("#mapSelected");
   if(!c){
@@ -2194,12 +2282,12 @@ function renderDetail(id){
   const c = CENTERS.find(x => x.id === id);
   if(!c) return;
   activeCenterId = id;
-  ["centers","maps","compare"].forEach(t => $("#" + t + "Tab").classList.add("hide"));
+  ["home","centers","compare"].forEach(t => { const el = $("#" + t + "Tab"); if(el) el.classList.add("hide"); });
   $("#detailTab").classList.remove("hide");
   if($("#footerExportAllBtn")) $("#footerExportAllBtn").classList.add("hide");
   document.querySelectorAll(".nav button").forEach(b => { b.classList.remove("active"); b.removeAttribute("aria-current"); });
 
-  const backLabels = { centers:"→ بازگشت به فهرست مراکز", maps:"→ بازگشت به نقشه تهران", compare:"→ بازگشت به جدول مقایسه" };
+  const backLabels = { home:"→ بازگشت به صفحه اصلی", centers:"→ بازگشت به فهرست مراکز", maps:"→ بازگشت به نقشه تهران", compare:"→ بازگشت به جدول مقایسه" };
   $("#backBtn").textContent = backLabels[detailReturnTab] || "→ بازگشت";
 
   const isComp = compareIds.includes(c.id);
@@ -2266,7 +2354,7 @@ function renderDetail(id){
       </div>
 
       <div class="detail-quick-tools">
-        <button type="button" class="btn btn-blue btn-sm" onclick="copyRequestMessage('${c.id}', this)">کپی متن آماده درخواست اردو (پیامک / ایتا / واتساپ)</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="copyRequestMessage('${c.id}', this)">کپی متن آماده درخواست اردو</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="copyCenterSummary('${c.id}', this)">کپی خلاصه مشخصات مرکز</button>
       </div>
     </div>
@@ -2466,57 +2554,225 @@ function openPrintWindow(htmlStr){
 function catalogHTML(ids, schoolTitle){
   const selected = ids.map(id => CENTERS.find(c => c.id === id)).filter(Boolean);
   const fontCss = ($("#fontface") && $("#fontface").textContent) || "";
-  const pages = selected.map((c, idx) => `
-    <section class="page">
-      <div class="head">
-        <div class="brand"><img src="${LOGO}" alt="خانه اردو"><div><strong>خانه اردو</strong><span>راهنمای مراکز اردویی تهران</span></div></div>
-        <span class="pill">منطقه ${fa(c.region)} تهران</span>
-      </div>
-      <div class="bar"></div>
-      <h1>${esc(c.name)}</h1>
-      <div class="meta">
-        <div><b>نشانی:</b> ${esc(c.address)}</div>
-        <div><b>تلفن مرکز:</b> <span dir="ltr">${c.phone ? fa(c.phone) : "ثبت نشده"}</span></div>
-        <div><b>مسئول هماهنگی:</b> ${esc(c.manager || "ثبت نشده")} ${c.managerPhone && !isIncompleteMobile(c.managerPhone) ? `(<span dir="ltr">${fa(c.managerPhone)}</span>)` : ""}</div>
-        <div><b>ظرفیت:</b> ${esc(c.capacity)}</div>
-      </div>
-      <h2>معرفی مجموعه</h2>
-      <div class="desc">${c.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>
-      <h2>امکانات اردویی (${fa(c.inventory.length)} مورد)</h2>
-      <div class="chips">${c.inventory.map(i => `<span>${esc(i.name)}</span>`).join("")}</div>
-      <footer><span>سامانه خانه اردو · ${schoolTitle ? esc(schoolTitle) : "تهران"}</span><span>صفحه ${fa(idx + 1)} از ${fa(selected.length)}</span></footer>
-    </section>`).join("");
+  const isMulti = selected.length > 1;
+  const totalPages = isMulti ? selected.length + 1 : selected.length;
 
-  return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>کاتالوگ خانه اردو</title>
+  const coverPage = isMulti ? `
+    <section class="page cover-page">
+      <div class="cover-ribbon"></div>
+      <div class="cover-top">
+        <div class="cover-brand">
+          <img src="${LOGO}" alt="خانه اردو">
+          <div>
+            <strong>سامانه جامع خانه اردو</strong>
+            <span>راهنمای رسمی مراکز اردویی تهران</span>
+          </div>
+        </div>
+        <span class="cover-count">${fa(selected.length)} مرکز اردویی</span>
+      </div>
+
+      <div class="cover-hero">
+        <span class="cover-kicker">کاتالوگ جامع معرفی امکانات و ظرفیت‌ها</span>
+        <h1>مراکز اردویی <span>تهران</span></h1>
+        <p>معرفی کامل ظرفیت‌ها، امکانات تفریحی و مهارتی، نشانی و اطلاعات هماهنگی مجموعه‌های اردویی خانه اردو${schoolTitle ? ` — ویژه ${esc(schoolTitle)}` : ""}.</p>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-title">فهرست مراکز اردویی</div>
+        <div class="toc-grid">
+          ${selected.map((c, i) => `
+            <div class="toc-item">
+              <span class="toc-num">${fa(i + 1)}</span>
+              <div class="toc-info">
+                <strong>${esc(c.name)}</strong>
+                <small>منطقه ${fa(c.region)} تهران · ${fa(c.inventory.length)} امکان اردویی</small>
+              </div>
+              <span class="toc-pg">ص ${fa(i + 2)}</span>
+            </div>`).join("")}
+        </div>
+      </div>
+
+      <footer class="pdf-footer">
+        <span>سامانه جامع خانه اردو · تهران</span>
+        <span class="pg-pill">صفحه ۱ از ${fa(totalPages)}</span>
+      </footer>
+    </section>` : "";
+
+  const specialSet = new Set(["خوابگاه","استخر","کمپ چادری شبانه","دریاچه"]);
+  const pages = selected.map((c, idx) => {
+    const pageNum = isMulti ? idx + 2 : idx + 1;
+    const mgrPhoneTxt = c.managerPhone ? fa(c.managerPhone) : "ثبت نشده";
+    const landlineTxt = c.phone ? fa(c.phone) : "ثبت نشده";
+    return `
+    <section class="page center-page">
+      <div class="top-ribbon"></div>
+      <header class="page-head">
+        <div class="brand-mini">
+          <img src="${LOGO}" alt="خانه اردو">
+          <div><strong>خانه اردو</strong><span>معرفی مراکز اردویی تهران</span></div>
+        </div>
+        <div class="head-badges">
+          <span class="pill pill-blue">منطقه ${fa(c.region)} تهران</span>
+          <span class="pill pill-green">${fa(c.inventory.length)} امکان اردویی</span>
+        </div>
+      </header>
+
+      <div class="center-banner">
+        <h1>${esc(c.name)}</h1>
+        <div class="banner-cap">ظرفیت پذیرش: <strong>${esc(c.capacity)}</strong></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card info-wide">
+          <span class="info-lbl">نشانی و دسترسی</span>
+          <div class="info-val">${esc(c.address)}</div>
+        </div>
+        <div class="info-card info-accent-green">
+          <span class="info-lbl">مسئول هماهنگی و تماس</span>
+          <div class="info-val">
+            <strong>${esc(c.manager || "ثبت نشده")}</strong>
+            <span class="ltr-num">${mgrPhoneTxt}</span>
+          </div>
+        </div>
+        <div class="info-card info-accent-blue">
+          <span class="info-lbl">تلفن ثابت مجموعه</span>
+          <div class="info-val"><span class="ltr-num">${landlineTxt}</span></div>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-title"><span class="sec-bar bar-blue"></span>معرفی مجموعه و فضای اردو</div>
+        <div class="desc-box">${c.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-title"><span class="sec-bar bar-orange"></span>امکانات و بازی‌های مجموعه (${fa(c.inventory.length)} مورد)</div>
+        <div class="amen-grid">
+          ${c.inventory.map(i => `<div class="amen-item ${specialSet.has(i.name) ? "is-special" : ""}"><span class="amen-dot"></span><span>${esc(i.name)}</span></div>`).join("")}
+        </div>
+      </div>
+
+      <footer class="pdf-footer">
+        <span>سامانه جامع خانه اردو${schoolTitle ? ` · ${esc(schoolTitle)}` : " · تهران"} — هماهنگی پیش از رزرو ضروری است</span>
+        <span class="pg-pill">صفحه ${fa(pageNum)} از ${fa(totalPages)}</span>
+      </footer>
+    </section>`;
+  }).join("");
+
+  return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>کاتالوگ مراکز اردویی خانه اردو</title>
   <style>${fontCss}</style>
   <style>
-    @page{size:A4;margin:14mm}
+    @page{size:A4;margin:11mm}
     *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    body{font-family:"Vazirmatn",Tahoma,sans-serif;direction:rtl;color:#0F172A;margin:0;line-height:1.8}
-    .page{page-break-after:always;padding-bottom:24px}
-    .page:last-child{page-break-after:auto}
-    .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-    .brand{display:flex;align-items:center;gap:10px}
-    .brand img{height:38px}
-    .brand strong{display:block;font-size:13px}
-    .brand span{font-size:10px;color:#475569}
-    .pill{background:#E0F2FE;color:#075985;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800}
-    .bar{height:4px;background:linear-gradient(90deg,#EF2935,#F39200,#08A8DF,#16A45A);margin-bottom:14px}
-    h1{font-size:22px;margin:0 0 12px}
-    h2{font-size:14px;margin:14px 0 6px;color:#0369A1}
-    .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:10px 14px;font-size:11.5px}
-    .desc p{margin:0 0 6px;font-size:11.5px;text-align:justify}
-    .chips{display:flex;flex-wrap:wrap;gap:6px}
-    .chips span{background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:700}
-    footer{margin-top:16px;padding-top:8px;border-top:1px solid #CBD5E1;display:flex;justify-content:space-between;font-size:10px;color:#64748B}
-  </style></head><body>${pages}</body></html>`;
+    body{font-family:"Vazirmatn",Tahoma,sans-serif;direction:rtl;color:#0F172A;margin:0;background:#FFFFFF;line-height:1.75}
+    .page{
+      position:relative;min-height:273mm;display:flex;flex-direction:column;
+      page-break-after:always;break-after:page;
+    }
+    .page:last-child{page-break-after:auto;break-after:auto}
+
+    /* COVER PAGE */
+    .cover-ribbon,.top-ribbon{height:5px;border-radius:99px;background:linear-gradient(90deg,#EF2935 0%,#F39200 34%,#08A8DF 67%,#16A45A 100%);margin-bottom:14px}
+    .cover-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .cover-brand{display:flex;align-items:center;gap:12px}
+    .cover-brand img{height:44px}
+    .cover-brand strong{display:block;font-size:15px;font-weight:900}
+    .cover-brand span{font-size:11px;color:#475569;font-weight:600}
+    .cover-count{background:#E0F2FE;color:#0369A1;border:1px solid #BAE6FD;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:900}
+
+    .cover-hero{
+      background:linear-gradient(135deg,#F0F9FF 0%,#FFF7ED 55%,#F0FDF4 100%);
+      border:1.5px solid #E2E8F0;border-radius:18px;padding:24px 26px;margin-bottom:18px;
+    }
+    .cover-kicker{display:inline-block;background:#FFFFFF;color:#0369A1;border:1px solid #BAE6FD;padding:3px 12px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:10px}
+    .cover-hero h1{margin:0 0 8px;font-size:28px;font-weight:900;line-height:1.35}
+    .cover-hero h1 span{color:#EF2935}
+    .cover-hero p{margin:0;font-size:12.5px;color:#334155;line-height:1.85}
+
+    .toc-box{flex:1;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:16px 18px}
+    .toc-title{font-size:13.5px;font-weight:900;color:#0F172A;margin:0 0 12px;padding-bottom:8px;border-bottom:1.5px solid #E2E8F0}
+    .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+    .toc-item{
+      display:flex;align-items:center;gap:9px;background:#FFFFFF;border:1px solid #E2E8F0;
+      border-radius:11px;padding:8px 10px;
+    }
+    .toc-num{
+      width:24px;height:24px;border-radius:8px;background:#08A8DF;color:#FFFFFF;
+      display:grid;place-items:center;font-size:11px;font-weight:900;flex:none;
+    }
+    .toc-info{flex:1;min-width:0}
+    .toc-info strong{display:block;font-size:11.5px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .toc-info small{display:block;font-size:9.8px;color:#64748B;font-weight:600}
+    .toc-pg{font-size:10px;font-weight:800;color:#0369A1;background:#E0F2FE;padding:2px 8px;border-radius:99px;flex:none}
+
+    /* CENTER PAGE */
+    .page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .brand-mini{display:flex;align-items:center;gap:9px}
+    .brand-mini img{height:34px}
+    .brand-mini strong{display:block;font-size:12.5px;font-weight:900}
+    .brand-mini span{font-size:9.8px;color:#64748B}
+    .head-badges{display:flex;align-items:center;gap:6px}
+    .pill{padding:4px 12px;border-radius:99px;font-size:10.8px;font-weight:800;border:1px solid transparent}
+    .pill-blue{background:#E0F2FE;color:#0369A1;border-color:#BAE6FD}
+    .pill-green{background:#DCFCE7;color:#15803D;border-color:#BBF7D0}
+
+    .center-banner{
+      background:linear-gradient(135deg,#F0F9FF,#F8FAFC);
+      border:1.5px solid #CBD5E1;border-right:5px solid #08A8DF;
+      border-radius:14px;padding:13px 16px;margin-bottom:12px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .center-banner h1{margin:0;font-size:21px;font-weight:900;color:#0F172A}
+    .banner-cap{font-size:11.5px;color:#334155;background:#FFFFFF;border:1px solid #CBD5E1;padding:5px 12px;border-radius:10px;white-space:nowrap}
+    .banner-cap strong{color:#15803D}
+
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+    .info-card{
+      background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:9px 12px;
+    }
+    .info-wide{grid-column:1/-1;border-right:3.5px solid #EF2935}
+    .info-accent-green{border-right:3.5px solid #16A45A}
+    .info-accent-blue{border-right:3.5px solid #08A8DF}
+    .info-lbl{display:block;font-size:9.8px;font-weight:800;color:#64748B;margin-bottom:3px}
+    .info-val{font-size:11.8px;font-weight:800;color:#0F172A;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .ltr-num{direction:ltr;unicode-bidi:isolate;font-weight:900;color:#0369A1;background:#E0F2FE;padding:2px 9px;border-radius:8px;font-size:11.5px}
+
+    .sec-block{margin-bottom:14px}
+    .sec-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;color:#0F172A;margin-bottom:8px}
+    .sec-bar{width:4px;height:16px;border-radius:99px;display:inline-block}
+    .bar-blue{background:#08A8DF}
+    .bar-orange{background:#F39200}
+
+    .desc-box{
+      background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:11px 14px;
+    }
+    .desc-box p{margin:0 0 7px;font-size:11.3px;line-height:1.95;color:#1E293B;text-align:justify}
+    .desc-box p:last-child{margin-bottom:0}
+
+    .amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .amen-item{
+      display:flex;align-items:center;gap:7px;
+      background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;
+      padding:6px 9px;font-size:10.8px;font-weight:800;color:#1E293B;
+    }
+    .amen-dot{width:7px;height:7px;border-radius:50%;background:#08A8DF;flex:none}
+    .amen-item.is-special{background:#F0FDF4;border-color:#86EFAC;color:#15803D}
+    .amen-item.is-special .amen-dot{background:#16A45A}
+
+    .pdf-footer{
+      margin-top:auto;padding-top:10px;border-top:1.5px solid #E2E8F0;
+      display:flex;align-items:center;justify-content:space-between;
+      font-size:10px;color:#64748B;font-weight:700;
+    }
+    .pg-pill{background:#F1F5F9;color:#334155;border:1px solid #CBD5E1;padding:2px 10px;border-radius:99px;font-weight:800}
+  </style></head><body>${coverPage}${pages}</body></html>`;
 }
 
 function exportOne(id){ openPrintWindow(catalogHTML([id], "")); }
 function exportAll(){ openPrintWindow(catalogHTML(CENTERS.map(c => c.id), "")); }
 function exportSelectedCatalog(){
   if(!compareIds.length){ showToast("ابتدا مراکزی برای مقایسه انتخاب کنید."); return; }
-  openPrintWindow(catalogHTML(compareIds, ($("#schoolNameInput").value || "").trim()));
+  openPrintWindow(catalogHTML(compareIds, (($("#schoolNameInput") && $("#schoolNameInput").value) || "").trim()));
 }
 function exportCompare(){
   const selected = compareIds.map(id => CENTERS.find(c => c.id === id)).filter(Boolean);
