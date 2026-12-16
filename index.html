@@ -177,6 +177,11 @@ main:focus{outline:none}
 [data-theme="dark"] .nav button.active .nav-count{background:rgba(239,41,53,.24);color:#FF9DA3}
 
 .top-actions{display:flex;align-items:center;gap:8px}
+.theme-icon-btn{
+  width:38px;height:38px;min-height:38px;padding:0;border-radius:999px;
+  display:grid;place-items:center;
+}
+.theme-icon-btn svg{width:17px;height:17px}
 
 /* VIBRANT LIQUID GLASS BUTTONS */
 .btn{
@@ -252,7 +257,7 @@ main{max-width:1280px;margin:22px auto 0;padding:0 20px}
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);
   border-radius:var(--radius-xl);
-  padding:30px 32px;
+  padding:20px 28px;
   box-shadow:var(--shadow-md),var(--glass-spec);
   margin-bottom:24px;
 }
@@ -267,7 +272,7 @@ main{max-width:1280px;margin:22px auto 0;padding:0 20px}
 .hero-top-grid{
   position:relative;z-index:1;
   display:grid;grid-template-columns:minmax(0,1.75fr) minmax(240px,.9fr);
-  gap:24px;align-items:center;margin-bottom:22px;
+  gap:20px;align-items:center;margin-bottom:0;
 }
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
@@ -287,7 +292,7 @@ main{max-width:1280px;margin:22px auto 0;padding:0 20px}
 .hero-lead{margin:0 0 18px;color:var(--ink-2);font-size:.96rem;max-width:58ch}
 
 .hero-visual{display:grid;place-items:center;pointer-events:none}
-.hero-visual svg{width:100%;max-width:320px;height:auto;filter:drop-shadow(0 14px 20px rgba(20,106,134,.18))}
+.hero-visual svg{width:100%;max-width:255px;height:auto;filter:drop-shadow(0 14px 20px rgba(20,106,134,.18))}
 [data-theme="dark"] .hero-visual svg{filter:saturate(.92) brightness(.9)}
 
 .hero-controls-wrap{position:relative;z-index:1}
@@ -569,40 +574,68 @@ select option{background:#FFFFFF;color:#0F172A}
 .section-header h2{margin:0 0 4px;font-size:1.45rem;font-weight:900}
 .section-header p{margin:0;color:var(--ink-2);font-size:.94rem}
 
-.map-shell{display:grid;grid-template-columns:minmax(0,1.35fr) 390px;gap:18px;align-items:start}
+.map-shell{display:grid;grid-template-columns:minmax(0,1.38fr) 380px;gap:18px;align-items:stretch}
 .map-stage,.map-side{
   background:var(--glass);
   backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
   border:1px solid var(--glass-border);border-radius:var(--radius-lg);
   padding:18px;box-shadow:var(--shadow-sm),var(--glass-spec);
 }
-.map-help{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-bottom:12px;font-size:.85rem;color:var(--ink-2);font-weight:700;
-}
+.map-stage{display:flex;flex-direction:column;gap:14px}
+
 #allCentersMap{
   position:relative;width:100%;aspect-ratio:712/431;
-  border-radius:18px;overflow:hidden;border:1px solid var(--glass-border);background:#FFFFFF;box-shadow:var(--shadow-xs);
+  border-radius:20px;overflow:hidden;border:1px solid var(--glass-border);
+  background:linear-gradient(145deg,#F4F9FE,#E6F0FA);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),var(--shadow-xs);
+  perspective:1050px;
 }
-#allCentersMap svg{width:100%;height:100%;display:block}
-.map-dist{stroke:#FFFFFF;stroke-width:1.5;stroke-linejoin:round;transition:fill .18s ease,filter .18s ease}
-.map-dist.active-dist{fill:#BAE6FD}
-.map-dist.inactive-dist{fill:#E6EEF5}
-.map-dist:hover{filter:brightness(.96)}
-.map-outer-border{stroke:rgba(71,85,105,.38);stroke-width:1.65;stroke-linejoin:round}
+[data-theme="dark"] #allCentersMap{background:linear-gradient(145deg,#0E1A2B,#0A1322)}
+#allCentersMap svg{
+  width:100%;height:100%;display:block;
+  transform-origin:50% 56%;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+#allCentersMap.is-3d svg{transform:rotateX(16deg) scale(1.03)}
+
+.map-3d-extrude{fill:#B8C7D9;stroke:#A4B5C9;stroke-width:.6;stroke-linejoin:round}
+[data-theme="dark"] .map-3d-extrude{fill:#0C1524;stroke:#132036}
+.map-dist{stroke:#FFFFFF;stroke-width:1.4;stroke-linejoin:round;transition:transform .28s cubic-bezier(.22,1,.36,1),filter .2s ease}
+.map-dist.inactive-dist{fill:url(#inactiveTopGrad)}
+.map-dist.active-dist{fill:url(#activeTopGrad);cursor:pointer}
+.map-dist.active-dist:hover{filter:brightness(.95)}
+.map-dist.active-dist.is-selected{
+  fill:url(#activeSelGrad);
+  transform:translateY(-6px);
+  filter:drop-shadow(0 6px 8px rgba(8,168,223,.32));
+}
+.map-dist-wall{fill:#7BBDE0;stroke:#7BBDE0;stroke-width:.8;stroke-linejoin:round;pointer-events:none}
+.map-dist-wall.is-selected{fill:#0284C7;stroke:#0284C7}
+.map-outer-border{stroke:rgba(71,85,105,.35);stroke-width:1.5;stroke-linejoin:round}
 .map-dist-num{
-  font-family:"Vazirmatn",Tahoma,sans-serif;font-size:11.5px;font-weight:800;
+  font-family:"Vazirmatn",Tahoma,sans-serif;font-size:11px;font-weight:800;
   fill:#64748B;text-anchor:middle;dominant-baseline:central;
 }
 [data-theme="dark"] .map-bg-rect{fill:#0E1A2B}
 [data-theme="dark"] .map-dist{stroke:#0E1A2B}
-[data-theme="dark"] .map-dist.active-dist{fill:#1E5278}
-[data-theme="dark"] .map-dist.inactive-dist{fill:#1B283C}
-[data-theme="dark"] .map-outer-border{stroke:rgba(148,163,184,.45)}
+[data-theme="dark"] .map-dist.inactive-dist{fill:url(#inactiveTopDark)}
+[data-theme="dark"] .map-dist.active-dist{fill:url(#activeTopDark)}
+[data-theme="dark"] .map-dist.active-dist.is-selected{fill:url(#activeSelDark)}
+[data-theme="dark"] .map-dist-wall{fill:#12344D;stroke:#12344D}
+[data-theme="dark"] .map-dist-wall.is-selected{fill:#0369A1;stroke:#0369A1}
+[data-theme="dark"] .map-outer-border{stroke:rgba(148,163,184,.42)}
 [data-theme="dark"] .map-dist-num{fill:#7C93B0}
 
-.district-marker{cursor:pointer;outline:none}
-.marker-halo{fill:rgba(239,41,53,.18);stroke:rgba(255,255,255,.85);stroke-width:1.5;transition:fill .18s}
+@keyframes mapRadarPulse{
+  0%{r:16;opacity:.62;stroke-width:2.5}
+  100%{r:38;opacity:0;stroke-width:.6}
+}
+.marker-radar{
+  fill:rgba(8,168,223,.18);stroke:#08A8DF;pointer-events:none;
+  animation:mapRadarPulse 1.9s cubic-bezier(.16,1,.3,1) infinite;
+}
+.district-marker{cursor:pointer;outline:none;transition:transform .22s ease}
+.marker-halo{fill:rgba(239,41,53,.18);stroke:rgba(255,255,255,.88);stroke-width:1.5;transition:fill .18s}
 .marker-core{fill:#EF2935;stroke:#FFFFFF;stroke-width:2.5;transition:fill .18s}
 .marker-region{
   font-family:"Vazirmatn",Tahoma,sans-serif;font-size:13.5px;font-weight:900;
@@ -617,20 +650,99 @@ select option{background:#FFFFFF;color:#0F172A}
   fill:#FFFFFF;text-anchor:middle;dominant-baseline:central;
 }
 
-.map-side{display:flex;flex-direction:column;gap:14px}
-.map-selected{
-  background:var(--glass-strong);border:1px solid var(--glass-border);
-  border-radius:20px;padding:16px;box-shadow:var(--shadow-xs),var(--glass-spec);
+.map-hud{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.map-selected-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.map-selected strong{font-size:1.1rem;font-weight:900}
-.map-selected p{margin:0 0 12px;font-size:.88rem;color:var(--ink-2);line-height:1.7}
-.map-route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.map-route-grid .btn{padding:8px 6px;font-size:.82rem;min-height:40px}
+.map-hud-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-hud-btn{
+  border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--ink-2);
+  border-radius:999px;padding:6px 14px;min-height:36px;font-size:.82rem;font-weight:800;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-xs),var(--glass-spec);
+  transition:all .16s ease;
+}
+.map-hud-btn:hover{border-color:var(--brand-blue);color:#0369A1}
+.map-hud-btn.active{
+  background:linear-gradient(135deg,#08A8DF,#0284C7);color:#FFFFFF;border-color:transparent;
+  box-shadow:0 6px 14px rgba(8,168,223,.28);
+}
+.map-legend{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font-size:.79rem;font-weight:800;color:var(--muted);
+}
+.map-legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-swatch{width:12px;height:12px;border-radius:4px;display:inline-block;border:1px solid rgba(15,23,42,.15)}
+.legend-swatch.has-camp{background:#9BDDFB}
+.legend-swatch.no-camp{background:#DCE6F0}
+
+.map-highlights-strip{
+  margin-top:auto;
+  background:var(--glass-strong);border:1px solid var(--glass-border);
+  border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-xs),var(--glass-spec);
+  display:flex;flex-direction:column;gap:10px;
+}
+.map-hl-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.map-hl-title{font-size:.9rem;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:7px}
+.map-hl-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-blue);box-shadow:0 0 0 3px rgba(8,168,223,.22)}
+.map-hl-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.map-hl-chips{display:flex;flex-wrap:wrap;gap:7px}
+
+.map-side{display:flex;flex-direction:column}
+.map-selected{
+  position:relative;overflow:hidden;flex:1;
+  background:var(--glass-strong);border:1px solid var(--glass-border);
+  border-radius:22px;padding:20px;box-shadow:var(--shadow-sm),var(--glass-spec);
+  display:flex;flex-direction:column;gap:12px;
+}
+.map-selected-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.map-selected-summary{
+  margin:0;font-size:.86rem;color:var(--ink-2);line-height:1.75;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.map-selected-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.map-selected::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--brand-grad);
+}
+.map-selected-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;padding-top:2px}
+.map-selected strong{font-size:1.12rem;font-weight:900;line-height:1.4;color:var(--ink)}
+.map-selected-addr{
+  display:flex;align-items:flex-start;gap:7px;margin:0;
+  padding:10px 12px;border-radius:13px;
+  background:rgba(241,245,249,.75);border:1px solid rgba(15,23,42,.08);
+  font-size:.84rem;color:var(--ink-2);line-height:1.65;
+}
+[data-theme="dark"] .map-selected-addr{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+.map-selected-addr svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--brand-red)}
+
+.map-route-section{
+  background:rgba(8,168,223,.06);border:1px solid rgba(8,168,223,.18);
+  border-radius:16px;padding:11px 11px 12px;margin-bottom:0;
+}
+[data-theme="dark"] .map-route-section{background:rgba(8,168,223,.10);border-color:rgba(56,189,248,.22)}
+.map-section-tag{
+  display:block;font-size:.75rem;font-weight:800;color:var(--muted);
+  margin:0 0 8px;padding-inline-start:3px;
+}
+.map-route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.map-route-grid .btn{padding:6px 6px;font-size:.8rem;min-height:36px;box-shadow:none}
+.btn-route-g{background:rgba(8,168,223,.15);color:#0369A1;border:1px solid rgba(8,168,223,.35)}
+.btn-route-g:hover{background:#08A8DF;color:#FFFFFF}
+.btn-route-n{background:rgba(22,164,90,.15);color:#15803D;border:1px solid rgba(22,164,90,.35)}
+.btn-route-n:hover{background:#16A45A;color:#FFFFFF}
+.btn-route-b{background:rgba(243,146,0,.16);color:#B45309;border:1px solid rgba(243,146,0,.38)}
+.btn-route-b:hover{background:#F39200;color:#FFFFFF}
+[data-theme="dark"] .btn-route-g{color:#7DD3FC}
+[data-theme="dark"] .btn-route-n{color:#4ADE80}
+[data-theme="dark"] .btn-route-b{color:#FBBF24}
+
+.map-actions-section{
+  padding-top:12px;border-top:1.5px dashed var(--line-strong);
+}
 .map-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 .map-list-title{font-size:.85rem;font-weight:800;color:var(--ink-2);margin:0}
-.map-list{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-inline-end:4px}
+.map-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-inline-end:4px}
 .map-point{
   display:flex;align-items:center;gap:12px;width:100%;text-align:right;
   background:var(--glass-soft);border:1px solid var(--glass-border-soft);
@@ -883,10 +995,10 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* RESPONSIVE (DESKTOP / TABLET / MOBILE) */
-@media(max-width:1120px){
+@media(max-width:1180px){
   .topbar-inner{padding:8px 14px;gap:10px}
   .nav button{padding:8px 13px;font-size:.86rem}
-  .map-shell{grid-template-columns:minmax(0,1.25fr) 340px;gap:14px}
+  .map-shell{grid-template-columns:minmax(0,1.22fr) 345px;gap:14px}
 }
 @media(max-width:980px){
   .hero-top-grid{grid-template-columns:1fr;gap:16px;margin-bottom:0}
@@ -895,6 +1007,7 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
   .search-row{grid-template-columns:1fr 1fr}
   .search-row .field-box:first-child{grid-column:1/-1}
   .map-shell,.detail-layout{grid-template-columns:1fr}
+  .map-side-inner{position:static;inset:auto}
   .map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}
   .contact-grid{grid-template-columns:1fr}
 }
@@ -1044,7 +1157,7 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
 <main id="main" tabindex="-1">
   <!-- HOME TAB (HERO + INTERACTIVE MAP + 4 FEATURED CENTERS) -->
   <section id="homeTab">
-    <div class="welcome-card">
+    <div id="homeHeroCard" class="welcome-card">
       <div class="hero-top-grid">
         <div>
           <h1>برای هر تجربه، یک <span class="accent">مقصد اردویی</span> مناسب پیدا کنید.</h1>
@@ -1149,7 +1262,7 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
       <div class="section-header">
         <div>
           <h2>نقشه تعاملی مراکز در تهران</h2>
-          <p>روی نشانگر هر منطقه یا نام مرکز در فهرست کنار آن کلیک کنید تا جزئیات و مسیریابی را ببینید.</p>
+          <p>روی نشانگر هر منطقه در نقشه کلیک کنید تا نشانی، مسیریابی و اطلاعات تماس مرکز را ببینید.</p>
         </div>
         <div id="mapFilterResetWrap" class="hide">
           <button class="btn btn-soft btn-sm" onclick="clearMapSubset()">حذف فیلتر نقشه و نمایش همه مراکز</button>
@@ -1158,20 +1271,26 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
 
       <div class="map-shell">
         <div class="map-stage">
-
-          <div id="allCentersMap" aria-label="نقشه مراکز اردویی تهران"></div>
+          <div id="allCentersMap" class="is-3d" aria-label="نقشه سه‌بعدی مراکز اردویی تهران"></div>
+          <div class="map-hud">
+            <div class="map-hud-btns">
+              <button type="button" id="map3dBtn" class="map-hud-btn active" onclick="toggleMap3D()">نمای سه‌بعدی</button>
+            </div>
+            <div class="map-legend">
+              <span class="map-legend-item"><span class="legend-swatch has-camp"></span>دارای اردوگاه</span>
+              <span class="map-legend-item"><span class="legend-swatch no-camp"></span>سایر مناطق</span>
+            </div>
+          </div>
         </div>
 
         <aside class="map-side">
           <div id="mapSelected" class="map-selected" aria-live="polite"></div>
-          <p class="map-list-title">فهرست مراکز (برای انتخاب کلیک کنید):</p>
-          <div id="mapList" class="map-list"></div>
         </aside>
       </div>
     </section>
 
     <!-- 4 FEATURED CENTERS -->
-    <section style="margin-top:34px">
+    <section id="homeFeaturedSection" style="margin-top:34px">
       <div class="section-header">
         <div>
           <h2>معرفی مراکز اردویی شاخص</h2>
@@ -1248,20 +1367,15 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
     <div class="section-header">
       <div>
         <h2>مقایسه هم‌زمان مراکز اردویی</h2>
-        <p>امکانات و اطلاعات تماس حداکثر ۳ مرکز را در یک جدول کنار هم مقایسه کنید.</p>
+        <p>امکانات و اطلاعات حداکثر ۳ مرکز را در یک جدول کنار هم مقایسه کنید.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-soft btn-sm" onclick="clearCompare()">پاک کردن لیست مقایسه</button>
-        <button class="btn btn-primary btn-sm" onclick="exportCompare()">خروجی PDF جدول مقایسه</button>
       </div>
     </div>
 
     <div id="compareTools" class="compare-tools hide">
       <button class="btn btn-outline btn-sm" id="diffToggleBtn" aria-pressed="false" onclick="toggleDiffOnly()">فقط تفاوت‌ها را نشان بده</button>
-      <div class="school-pack">
-        <input id="schoolNameInput" type="text" maxlength="48" placeholder="نام مدرسه یا گروه (اختیاری برای PDF)">
-        <button class="btn btn-blue btn-sm" onclick="exportSelectedCatalog()">کاتالوگ PDF مراکز منتخب</button>
-      </div>
     </div>
 
     <div id="compareContent"></div>
@@ -1295,7 +1409,7 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
     <div class="footer-note">
       <strong>خانه اردو</strong> | بانک معرفی، مسیریابی و مقایسه مراکز اردویی تهران — هماهنگی نهایی پیش از رزرو ضروری است.
     </div>
-    <button class="btn btn-soft btn-sm" onclick="exportAll()">دانلود / چاپ PDF کل ۱۲ مرکز</button>
+    <button id="footerExportAllBtn" class="btn btn-soft btn-sm hide" onclick="exportAll()">دانلود / چاپ PDF کل ۱۲ مرکز</button>
   </div>
 </footer>
 
@@ -1371,6 +1485,9 @@ let showMoreFilters = false;
 let mapSubset = null;
 let lastFilteredIds = CENTERS.map(c => c.id);
 let selectedMapId = CENTERS[0].id;
+let prevMapId = null;
+let mapIs3D = true;
+let mapTourTimer = null;
 let dockDismissed = false;
 let diffOnly = false;
 
@@ -1425,7 +1542,9 @@ function copyText(text, msg, btn){
 // Theme
 function syncThemeUI(){
   const t = document.documentElement.getAttribute("data-theme") || "light";
-  $("#themeLabel").textContent = t === "dark" ? "حالت روز" : "حالت شب";
+  const lbl = t === "dark" ? "حالت روز" : "حالت شب";
+  if($("#themeLabel")) $("#themeLabel").textContent = lbl;
+  if($("#themeBtn")){ $("#themeBtn").title = lbl; $("#themeBtn").setAttribute("aria-label", lbl); }
   $("#themeIcon").innerHTML = t === "dark"
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -1485,18 +1604,18 @@ function handleRoute(){
     if(isAct) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
   });
   if(viewTab === "home"){
+    const isMapOnly = tab === "maps";
+    if($("#homeHeroCard")) $("#homeHeroCard").classList.toggle("hide", isMapOnly);
+    if($("#homeFeaturedSection")) $("#homeFeaturedSection").classList.toggle("hide", isMapOnly);
+    if($("#allMapSection")) $("#allMapSection").style.marginTop = isMapOnly ? "4px" : "26px";
     renderMaps();
-    renderHomeFeatured();
+    if(!isMapOnly) renderHomeFeatured();
   }
   if(viewTab === "centers") renderCenters();
   if(viewTab === "compare") renderCompare();
+  if($("#footerExportAllBtn")) $("#footerExportAllBtn").classList.toggle("hide", viewTab !== "centers");
   updateCompareUI();
-  if(tab === "maps"){
-    const mapEl = $("#allMapSection");
-    if(mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  } else {
-    window.scrollTo(0, 0);
-  }
+  window.scrollTo(0, 0);
 }
 
 function openCenter(id){
@@ -1784,15 +1903,13 @@ function renderCompare(){
   wrap.innerHTML = `<div class="compare-wrap"><div class="compare-scroll"><table class="compare-table">
     <thead><tr><th>ویژگی / مرکز</th>${headCols}</tr></thead>
     <tbody>
-      <tr><td>نوع مجموعه</td>${selected.map(c => `<td><span class="badge badge-type">${esc(c.type)}</span></td>`).join("")}</tr>
       <tr><td>ظرفیت</td>${selected.map(c => `<td><span class="badge badge-cap">${esc(c.capacity)}</span></td>`).join("")}</tr>
       <tr><td>تعداد امکانات</td>${selected.map(c => `<td><strong>${fa(c.inventory.length)} مورد</strong></td>`).join("")}</tr>
-      <tr><td>شماره تماس</td>${selected.map(c => {
-        const ph = bestPhone(c);
-        return `<td>${ph ? `<a class="btn btn-call btn-sm" href="tel:${ph.num}"><span class="phone-num-ltr">${ph.display}</span></a>` : "—"}</td>`;
+      <tr><td>تلفن مجموعه</td>${selected.map(c => {
+        const num = c.phone && digitsOnly(c.phone).length >= 7 ? digitsOnly(c.phone) : "";
+        return `<td>${num ? `<a class="btn btn-call btn-sm" href="tel:${num}"><span class="phone-num-ltr">${fa(c.phone)}</span></a>` : "—"}</td>`;
       }).join("")}</tr>
       <tr><td>نشانی</td>${selected.map(c => `<td style="font-size:.86rem;line-height:1.65">${esc(c.address)}</td>`).join("")}</tr>
-      <tr><td>مسئول هماهنگی</td>${selected.map(c => `<td>${esc(c.manager || "ثبت نشده")}</td>`).join("")}</tr>
       ${featureRows}
     </tbody>
   </table></div></div>`;
@@ -1808,6 +1925,69 @@ function clearMapSubset(){
   renderMaps();
 }
 
+function toggleMap3D(){
+  mapIs3D = !mapIs3D;
+  const el = $("#allCentersMap");
+  if(el) el.classList.toggle("is-3d", mapIs3D);
+  const btn = $("#map3dBtn");
+  if(btn){
+    btn.classList.toggle("active", mapIs3D);
+    btn.textContent = mapIs3D ? "نمای سه‌بعدی" : "نمای تخت";
+  }
+}
+
+function stopMapTour(){
+  if(mapTourTimer){
+    clearInterval(mapTourTimer);
+    mapTourTimer = null;
+  }
+  const btn = $("#mapTourBtn");
+  if(btn){
+    btn.classList.remove("active");
+    btn.textContent = "گشت خودکار روی نقشه ▶";
+  }
+}
+
+function toggleMapTour(){
+  if(mapTourTimer){
+    stopMapTour();
+    return;
+  }
+  const listCenters = mapSubset ? CENTERS.filter(c => mapSubset.includes(c.id)) : CENTERS;
+  if(listCenters.length < 2) return;
+  const btn = $("#mapTourBtn");
+  if(btn){
+    btn.classList.add("active");
+    btn.textContent = "توقف گشت ⏸";
+  }
+  const step = () => {
+    const curList = mapSubset ? CENTERS.filter(c => mapSubset.includes(c.id)) : CENTERS;
+    if(!curList.length || activeTab === "centers" || activeTab === "compare" || activeCenterId){
+      stopMapTour();
+      return;
+    }
+    const idx = curList.findIndex(c => c.id === selectedMapId);
+    const next = curList[(idx + 1) % curList.length];
+    prevMapId = selectedMapId;
+    selectedMapId = next.id;
+    renderMaps();
+  };
+  step();
+  mapTourTimer = setInterval(step, 2400);
+}
+
+function selectDistrictOnMap(regionNum){
+  stopMapTour();
+  const listCenters = mapSubset ? CENTERS.filter(c => mapSubset.includes(c.id)) : CENTERS;
+  const matches = listCenters.filter(c => Number(c.region) === Number(regionNum));
+  if(!matches.length) return;
+  const curIdx = matches.findIndex(c => c.id === selectedMapId);
+  const next = matches[(curIdx + 1) % matches.length];
+  prevMapId = selectedMapId;
+  selectedMapId = next.id;
+  renderMaps();
+}
+
 function renderMaps(){
   const listCenters = mapSubset ? CENTERS.filter(c => mapSubset.includes(c.id)) : CENTERS;
   $("#mapFilterResetWrap").classList.toggle("hide", !mapSubset);
@@ -1815,57 +1995,91 @@ function renderMaps(){
     selectedMapId = listCenters[0].id;
   }
 
+  const activeC = listCenters.find(c => c.id === selectedMapId);
   const markers = listCenters.map(c => {
     const [x, y] = DISTRICT_POSITIONS[c.id] || [356, 215];
     const act = c.id === selectedMapId;
+    const py = act ? y - 5 : y - 2;
     return `<g class="district-marker ${act ? "active" : ""}" role="button" tabindex="0"
       aria-label="${esc(c.name)}، منطقه ${fa(c.region)}"
       onclick="selectMapCenter('${c.id}')"
       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapCenter('${c.id}')}">
-      <circle class="marker-halo" cx="${x}" cy="${y}" r="21"/>
-      <circle class="marker-core" cx="${x}" cy="${y}" r="15" filter="url(#pinShadow)"/>
-      <text class="marker-region" x="${x}" y="${y + 1}">${fa(c.region)}</text>
+      <title>${esc(c.name)} — منطقه ${fa(c.region)}</title>
+      ${act ? `<circle class="marker-radar" cx="${x}" cy="${py}" r="18"/>` : ""}
+      <circle class="marker-halo" cx="${x}" cy="${py}" r="20"/>
+      <circle class="marker-core" cx="${x}" cy="${py}" r="14.5" filter="url(#pinShadow)"/>
+      <text class="marker-region" x="${x}" y="${py + 1}">${fa(c.region)}</text>
     </g>`;
   }).join("");
 
-  const activeC = listCenters.find(c => c.id === selectedMapId);
   let activeLabel = "";
   if(activeC){
     const [ax, ay] = DISTRICT_POSITIONS[activeC.id] || [356, 215];
-    const labelW = Math.min(240, Math.max(130, activeC.name.length * 10 + 26));
+    const labelW = Math.min(240, Math.max(132, activeC.name.length * 10 + 26));
     const lx = Math.max(labelW / 2 + 8, Math.min(712 - labelW / 2 - 8, ax));
-    const ly = ay > 68 ? ay - 38 : ay + 38;
+    const ly = ay > 72 ? ay - 42 : ay + 36;
     activeLabel = `<g class="map-active-label" pointer-events="none">
-      <rect x="${lx - labelW/2}" y="${ly - 17}" width="${labelW}" height="34" rx="10"/>
+      <rect x="${lx - labelW/2}" y="${ly - 17}" width="${labelW}" height="34" rx="11"/>
       <text x="${lx}" y="${ly + 1}">${esc(activeC.name)}</text>
     </g>`;
   }
 
-  $("#allCentersMap").innerHTML = `<svg viewBox="0 0 712 431" preserveAspectRatio="xMidYMid meet" role="group" aria-label="نقشه مناطق ۲۲گانه تهران">
+  const mapBox = $("#allCentersMap");
+  mapBox.classList.toggle("is-3d", mapIs3D);
+  mapBox.innerHTML = `<svg viewBox="0 0 712 431" preserveAspectRatio="xMidYMid meet" role="group" aria-label="نقشه سه‌بعدی مناطق ۲۲گانه تهران">
     <defs>
   <linearGradient id="mapBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#F6FAFE"/>
-    <stop offset="100%" stop-color="#EAF2FA"/>
+    <stop offset="0%" stop-color="#F4F9FE"/>
+    <stop offset="100%" stop-color="#E6F0FA"/>
   </linearGradient>
-  <pattern id="mapDotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+  <linearGradient id="activeTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#C8ECFE"/>
+    <stop offset="100%" stop-color="#9BDDFB"/>
+  </linearGradient>
+  <linearGradient id="activeSelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#7DD3FC"/>
+    <stop offset="100%" stop-color="#38BDF8"/>
+  </linearGradient>
+  <linearGradient id="inactiveTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#EDF3F9"/>
+    <stop offset="100%" stop-color="#DCE6F0"/>
+  </linearGradient>
+  <linearGradient id="activeTopDark" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#226089"/>
+    <stop offset="100%" stop-color="#174463"/>
+  </linearGradient>
+  <linearGradient id="activeSelDark" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#0EA5E9"/>
+    <stop offset="100%" stop-color="#0369A1"/>
+  </linearGradient>
+  <linearGradient id="inactiveTopDark" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#22324A"/>
+    <stop offset="100%" stop-color="#182438"/>
+  </linearGradient>
+  <pattern id="mapDotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
     <circle cx="2" cy="2" r="1" fill="rgba(100,116,139,0.14)"/>
   </pattern>
-  <filter id="tehranShadow" x="-4%" y="-4%" width="108%" height="114%">
-    <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.10"/>
+  <filter id="tehran3dShadow" x="-6%" y="-6%" width="112%" height="122%">
+    <feDropShadow dx="0" dy="18" stdDeviation="11" flood-color="#0F172A" flood-opacity="0.18"/>
   </filter>
   <filter id="pinShadow" x="-40%" y="-40%" width="180%" height="180%">
-    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.22"/>
+    <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.28"/>
   </filter>
 </defs>
 <rect class="map-bg-rect" width="712" height="431" fill="url(#mapBgGrad)"/>
 <rect width="712" height="431" fill="url(#mapDotGrid)"/>
-<g filter="url(#tehranShadow)">
-  <path class="map-dist active-dist" data-district="1" d="M405.0,65.5 L407.0,72.0 L411.0,79.5 L411.0,85.0 L409.0,89.0 L410.5,91.5 L416.0,93.5 L426.5,89.0 L429.0,89.0 L431.5,90.5 L446.0,92.5 L451.0,96.5 L454.0,102.0 L460.0,109.0 L465.0,107.5 L472.5,101.5 L481.5,99.5 L500.0,89.5 L504.0,89.5 L518.5,94.0 L525.0,93.5 L538.5,100.0 L550.0,99.5 L554.0,100.5 L574.5,110.5 L586.0,111.5 L587.5,112.5 L597.0,112.5 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L600.0,47.0 L588.5,43.0 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L503.5,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L409.0,65.5 Z"/><path class="map-dist inactive-dist" data-district="2" d="M404.5,65.5 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L349.0,82.5 L351.0,86.0 L351.0,104.0 L349.5,107.5 L346.0,111.0 L348.0,128.0 L341.0,147.5 L342.0,166.0 L343.0,167.5 L343.0,175.0 L344.0,176.5 L344.0,186.0 L345.0,187.5 L346.0,201.0 L347.0,202.5 L347.0,211.0 L348.0,212.5 L347.5,220.5 L349.0,222.0 L360.0,221.5 L361.5,220.5 L393.0,220.5 L397.5,219.5 L397.5,198.5 L398.5,197.0 L398.5,192.5 L402.5,185.0 L404.5,177.0 L405.5,158.5 L408.0,151.0 L408.5,141.5 L411.0,136.0 L409.5,120.5 L416.5,107.0 L415.5,94.0 L410.5,92.0 L408.5,89.5 L410.5,85.0 L410.5,79.5 L406.5,72.0 Z"/><path class="map-dist inactive-dist" data-district="3" d="M408.5,150.5 L410.5,149.5 L427.0,149.5 L428.5,148.5 L441.0,148.5 L443.5,147.5 L449.5,148.5 L451.5,150.0 L454.0,158.5 L454.0,163.5 L455.5,164.5 L462.0,164.5 L469.5,160.5 L483.5,161.0 L486.5,154.5 L486.5,148.0 L490.5,143.5 L491.5,137.0 L495.0,128.0 L508.5,110.0 L512.0,101.0 L518.5,94.5 L504.0,90.0 L500.0,90.0 L481.5,100.0 L472.5,102.0 L465.0,108.0 L460.0,109.5 L453.5,102.0 L450.5,96.5 L446.0,93.0 L426.5,89.5 L416.5,93.5 L416.0,101.0 L417.0,102.5 L417.0,107.0 L410.0,120.5 L411.5,136.0 L409.0,141.5 Z"/><path class="map-dist active-dist" data-district="4" d="M484.5,159.5 L484.5,161.0 L487.0,162.5 L501.0,162.5 L507.5,164.5 L531.0,167.5 L546.5,171.5 L559.0,172.5 L560.5,173.5 L593.5,178.5 L597.5,181.5 L598.0,188.0 L599.5,191.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L622.5,122.0 L616.0,119.0 L602.5,115.0 L598.0,112.5 L587.5,113.0 L586.0,112.0 L574.5,111.0 L554.0,101.0 L550.0,100.0 L538.5,100.5 L525.0,94.0 L519.5,94.0 L512.5,101.0 L509.0,110.0 L495.5,128.0 L492.0,137.0 L491.0,143.5 L487.0,148.0 L487.0,154.5 Z"/><path class="map-dist inactive-dist" data-district="5" d="M349.0,83.0 L315.0,91.0 L311.5,91.0 L306.0,93.0 L302.5,93.0 L298.0,95.0 L258.5,104.0 L254.5,106.0 L259.0,128.5 L259.0,133.0 L261.0,139.5 L262.0,163.5 L269.0,172.0 L279.0,181.0 L289.5,197.5 L303.5,197.5 L305.0,199.0 L305.0,221.5 L307.0,222.5 L342.0,221.5 L347.5,220.0 L346.5,202.5 L345.5,201.0 L342.5,167.5 L341.5,166.0 L340.5,147.5 L347.5,128.0 L345.5,111.0 L349.0,107.5 L350.5,104.0 L350.5,86.0 Z"/><path class="map-dist inactive-dist" data-district="6" d="M450.5,149.5 L443.0,148.0 L441.0,149.0 L428.5,149.0 L427.0,150.0 L410.5,150.0 L408.0,151.5 L406.0,158.5 L405.0,177.0 L403.0,185.0 L399.0,192.5 L399.0,197.0 L398.0,198.5 L398.0,219.5 L441.0,220.0 L443.5,218.5 L456.0,218.5 L457.5,217.5 L456.5,202.5 L459.0,194.0 L455.5,185.0 L450.5,177.0 L451.5,170.5 L454.0,164.0 L453.5,158.5 Z"/><path class="map-dist inactive-dist" data-district="7" d="M454.0,164.5 L451.0,177.0 L455.5,184.0 L459.5,194.0 L457.0,202.5 L458.0,218.0 L485.0,219.0 L489.5,216.5 L514.5,208.0 L506.5,198.0 L498.0,182.0 L499.0,177.0 L507.5,165.0 L506.5,164.0 L502.5,164.0 L501.0,163.0 L487.0,163.0 L484.0,161.0 L482.5,162.0 L480.0,161.0 L469.5,161.0 L462.0,165.0 Z"/><path class="map-dist active-dist" data-district="8" d="M498.5,179.5 L498.5,182.0 L507.0,198.0 L515.0,207.5 L524.0,205.5 L565.0,190.5 L569.0,192.0 L576.5,190.5 L598.5,191.0 L597.0,181.5 L593.5,179.0 L560.5,174.0 L559.0,173.0 L546.5,172.0 L536.0,169.0 L519.5,167.0 L512.0,165.0 L508.0,165.0 Z"/><path class="map-dist inactive-dist" data-district="9" d="M276.0,253.5 L278.0,254.5 L310.5,255.5 L312.5,257.0 L313.0,259.5 L316.0,261.5 L355.5,268.5 L364.5,263.5 L368.5,256.0 L368.0,243.5 L370.5,233.0 L369.5,221.5 L361.5,221.0 L360.0,222.0 L349.0,222.5 L347.5,221.0 L343.5,221.0 L342.0,222.0 L307.0,223.0 L305.0,222.0 L301.5,222.5 L288.5,220.5 L287.0,222.5 L282.0,240.0 Z"/><path class="map-dist active-dist" data-district="10" d="M397.5,220.0 L393.0,221.0 L370.0,221.5 L371.0,233.0 L368.5,243.5 L369.0,256.0 L366.5,260.5 L366.5,262.5 L383.5,267.5 L392.0,266.5 L401.5,262.0 L401.5,254.5 L400.5,253.0 L400.5,245.5 L399.5,244.0 L399.5,232.5 L398.5,231.0 L398.5,222.5 Z"/><path class="map-dist active-dist" data-district="11" d="M398.0,220.0 L399.0,222.5 L399.0,231.0 L400.0,232.5 L401.0,253.0 L402.0,254.5 L401.5,263.0 L403.0,265.5 L404.0,278.0 L409.5,279.5 L420.0,279.5 L421.5,278.5 L431.0,279.0 L434.5,261.0 L435.5,249.5 L439.5,233.0 L440.5,220.5 Z"/><path class="map-dist inactive-dist" data-district="12" d="M484.5,219.0 L459.0,219.0 L457.5,218.0 L456.0,219.0 L443.5,219.0 L441.0,220.5 L440.0,233.0 L436.0,249.5 L435.0,261.0 L432.0,274.5 L432.5,279.0 L443.0,279.5 L444.5,278.5 L475.0,277.5 L481.0,275.5 L482.5,266.0 L483.5,239.5 L485.0,236.0 Z"/><path class="map-dist inactive-dist" data-district="13" d="M568.5,192.0 L565.0,191.0 L553.0,196.0 L547.5,197.0 L524.0,206.0 L515.0,208.0 L512.0,210.0 L486.0,218.5 L485.0,222.5 L485.0,235.0 L489.0,235.5 L490.5,234.5 L504.0,234.5 L505.5,233.5 L527.0,232.5 L528.5,231.5 L537.0,231.5 L544.5,229.5 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 Z"/><path class="map-dist inactive-dist" data-district="14" d="M569.5,247.5 L557.5,233.5 L545.5,230.0 L537.0,232.0 L485.5,236.0 L484.0,239.5 L483.0,266.0 L482.0,269.0 L488.5,271.0 L499.5,278.5 L507.0,277.5 L526.5,281.5 L534.5,282.0 L539.0,274.5 L543.0,274.5 L550.5,276.5 L553.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 Z"/><path class="map-dist active-dist" data-district="15" d="M464.0,278.5 L467.0,289.5 L468.0,302.0 L469.0,303.5 L469.0,312.0 L471.0,319.5 L470.5,324.0 L472.0,326.5 L493.0,324.5 L509.0,331.5 L518.0,345.0 L520.0,346.5 L532.5,347.5 L547.0,359.0 L548.5,359.0 L554.5,353.0 L557.5,348.0 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L547.5,297.0 L549.5,285.5 L552.5,278.5 L551.5,277.5 L543.0,275.0 L539.0,275.0 L534.5,282.5 L526.5,282.0 L507.0,278.0 L499.5,279.0 L488.5,271.5 L482.5,270.0 L482.0,274.5 L479.5,277.0 Z"/><path class="map-dist active-dist" data-district="16" d="M463.0,278.0 L459.0,279.0 L444.5,279.0 L443.0,280.0 L434.0,280.0 L432.0,279.0 L429.5,280.0 L427.0,279.0 L421.5,279.0 L420.0,280.0 L404.0,279.5 L403.0,285.5 L416.5,299.0 L415.0,308.5 L422.0,317.5 L431.5,333.0 L430.5,341.5 L443.0,340.5 L451.0,336.5 L470.5,323.0 L469.5,313.5 L468.5,312.0 L467.5,295.5 L464.5,280.5 Z"/><path class="map-dist active-dist" data-district="17" d="M401.0,263.0 L392.0,267.0 L383.5,268.0 L371.5,265.0 L366.0,262.5 L355.5,269.0 L356.0,273.0 L369.0,310.0 L374.0,308.5 L383.5,301.5 L388.5,296.0 L393.0,287.5 L402.5,285.5 L404.0,278.5 L402.5,273.0 L402.5,265.5 Z"/><path class="map-dist inactive-dist" data-district="18" d="M214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L299.0,307.5 L313.0,315.5 L330.5,333.5 L351.5,318.5 L368.5,310.5 L355.5,273.0 L355.0,269.0 L316.0,262.0 L312.5,259.5 L312.0,257.0 L310.5,256.0 L278.0,255.0 L275.5,253.5 L264.5,254.0 L244.0,250.0 L231.5,249.0 L216.5,245.0 Z"/><path class="map-dist inactive-dist" data-district="19" d="M431.0,333.0 L421.5,317.5 L414.5,308.5 L416.0,299.0 L403.0,286.0 L393.0,288.0 L389.0,296.0 L379.0,306.0 L351.5,319.0 L331.5,333.5 L331.5,334.5 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L409.0,343.5 L414.0,341.5 L429.0,341.5 Z"/><path class="map-dist active-dist" data-district="20" d="M412.0,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L508.0,411.5 L512.0,412.5 L519.0,409.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L509.0,332.0 L493.0,325.0 L472.0,327.0 L470.0,324.0 L451.0,337.0 L443.0,341.0 L437.5,341.0 L436.0,342.0 L414.0,342.0 Z"/><path class="map-dist inactive-dist" data-district="21" d="M42.5,162.0 L45.5,163.5 L58.0,165.5 L79.0,174.5 L84.0,182.0 L98.5,196.5 L107.5,201.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L216.0,245.0 L217.5,244.5 L226.5,247.5 L244.0,249.5 L251.5,251.5 L257.0,251.5 L264.5,253.5 L275.0,253.5 L281.5,240.0 L281.5,237.5 L283.5,234.0 L287.0,221.5 L288.5,220.0 L301.5,222.0 L304.5,221.5 L304.5,199.0 L303.5,198.0 L289.0,197.5 L286.5,199.0 L247.5,200.0 L246.0,201.0 L231.5,200.0 L217.0,196.0 L198.5,195.0 L182.5,191.0 L128.0,166.0 L107.0,158.0 L91.5,158.0 L77.0,162.0 L60.5,161.0 L52.0,159.0 L43.5,159.0 Z"/><path class="map-dist active-dist" data-district="22" d="M30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 L23.0,141.5 L23.0,146.5 L25.5,149.5 L34.5,155.5 L43.0,159.0 L52.0,158.5 L53.5,159.5 L68.0,160.5 L69.5,161.5 L77.0,161.5 L91.5,157.5 L107.0,157.5 L128.0,165.5 L182.5,190.5 L198.5,194.5 L217.0,195.5 L222.5,197.5 L226.0,197.5 L231.5,199.5 L238.0,199.5 L239.5,200.5 L246.0,200.5 L247.5,199.5 L267.0,199.5 L268.5,198.5 L286.5,198.5 L288.5,197.5 L278.5,181.0 L268.5,172.0 L261.5,163.5 L260.5,139.5 L254.5,112.0 L254.5,104.5 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L40.0,71.0 Z"/>
+<g class="map-3d-world">
+  <g filter="url(#tehran3dShadow)">
+    <path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 13)"/><path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 11)"/><path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 9)"/><path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 7)"/><path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 5)"/><path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 3)"/><path class="map-3d-extrude" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" transform="translate(0, 1)"/>
+  </g>
+  <g><path class="map-dist inactive-dist" data-district="2" d="M404.5,65.5 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L349.0,82.5 L351.0,86.0 L351.0,104.0 L349.5,107.5 L346.0,111.0 L348.0,128.0 L341.0,147.5 L342.0,166.0 L343.0,167.5 L343.0,175.0 L344.0,176.5 L344.0,186.0 L345.0,187.5 L346.0,201.0 L347.0,202.5 L347.0,211.0 L348.0,212.5 L347.5,220.5 L349.0,222.0 L360.0,221.5 L361.5,220.5 L393.0,220.5 L397.5,219.5 L397.5,198.5 L398.5,197.0 L398.5,192.5 L402.5,185.0 L404.5,177.0 L405.5,158.5 L408.0,151.0 L408.5,141.5 L411.0,136.0 L409.5,120.5 L416.5,107.0 L415.5,94.0 L410.5,92.0 L408.5,89.5 L410.5,85.0 L410.5,79.5 L406.5,72.0 Z"/><path class="map-dist inactive-dist" data-district="3" d="M408.5,150.5 L410.5,149.5 L427.0,149.5 L428.5,148.5 L441.0,148.5 L443.5,147.5 L449.5,148.5 L451.5,150.0 L454.0,158.5 L454.0,163.5 L455.5,164.5 L462.0,164.5 L469.5,160.5 L483.5,161.0 L486.5,154.5 L486.5,148.0 L490.5,143.5 L491.5,137.0 L495.0,128.0 L508.5,110.0 L512.0,101.0 L518.5,94.5 L504.0,90.0 L500.0,90.0 L481.5,100.0 L472.5,102.0 L465.0,108.0 L460.0,109.5 L453.5,102.0 L450.5,96.5 L446.0,93.0 L426.5,89.5 L416.5,93.5 L416.0,101.0 L417.0,102.5 L417.0,107.0 L410.0,120.5 L411.5,136.0 L409.0,141.5 Z"/><path class="map-dist inactive-dist" data-district="5" d="M349.0,83.0 L315.0,91.0 L311.5,91.0 L306.0,93.0 L302.5,93.0 L298.0,95.0 L258.5,104.0 L254.5,106.0 L259.0,128.5 L259.0,133.0 L261.0,139.5 L262.0,163.5 L269.0,172.0 L279.0,181.0 L289.5,197.5 L303.5,197.5 L305.0,199.0 L305.0,221.5 L307.0,222.5 L342.0,221.5 L347.5,220.0 L346.5,202.5 L345.5,201.0 L342.5,167.5 L341.5,166.0 L340.5,147.5 L347.5,128.0 L345.5,111.0 L349.0,107.5 L350.5,104.0 L350.5,86.0 Z"/><path class="map-dist inactive-dist" data-district="6" d="M450.5,149.5 L443.0,148.0 L441.0,149.0 L428.5,149.0 L427.0,150.0 L410.5,150.0 L408.0,151.5 L406.0,158.5 L405.0,177.0 L403.0,185.0 L399.0,192.5 L399.0,197.0 L398.0,198.5 L398.0,219.5 L441.0,220.0 L443.5,218.5 L456.0,218.5 L457.5,217.5 L456.5,202.5 L459.0,194.0 L455.5,185.0 L450.5,177.0 L451.5,170.5 L454.0,164.0 L453.5,158.5 Z"/><path class="map-dist inactive-dist" data-district="7" d="M454.0,164.5 L451.0,177.0 L455.5,184.0 L459.5,194.0 L457.0,202.5 L458.0,218.0 L485.0,219.0 L489.5,216.5 L514.5,208.0 L506.5,198.0 L498.0,182.0 L499.0,177.0 L507.5,165.0 L506.5,164.0 L502.5,164.0 L501.0,163.0 L487.0,163.0 L484.0,161.0 L482.5,162.0 L480.0,161.0 L469.5,161.0 L462.0,165.0 Z"/><path class="map-dist inactive-dist" data-district="9" d="M276.0,253.5 L278.0,254.5 L310.5,255.5 L312.5,257.0 L313.0,259.5 L316.0,261.5 L355.5,268.5 L364.5,263.5 L368.5,256.0 L368.0,243.5 L370.5,233.0 L369.5,221.5 L361.5,221.0 L360.0,222.0 L349.0,222.5 L347.5,221.0 L343.5,221.0 L342.0,222.0 L307.0,223.0 L305.0,222.0 L301.5,222.5 L288.5,220.5 L287.0,222.5 L282.0,240.0 Z"/><path class="map-dist inactive-dist" data-district="12" d="M484.5,219.0 L459.0,219.0 L457.5,218.0 L456.0,219.0 L443.5,219.0 L441.0,220.5 L440.0,233.0 L436.0,249.5 L435.0,261.0 L432.0,274.5 L432.5,279.0 L443.0,279.5 L444.5,278.5 L475.0,277.5 L481.0,275.5 L482.5,266.0 L483.5,239.5 L485.0,236.0 Z"/><path class="map-dist inactive-dist" data-district="13" d="M568.5,192.0 L565.0,191.0 L553.0,196.0 L547.5,197.0 L524.0,206.0 L515.0,208.0 L512.0,210.0 L486.0,218.5 L485.0,222.5 L485.0,235.0 L489.0,235.5 L490.5,234.5 L504.0,234.5 L505.5,233.5 L527.0,232.5 L528.5,231.5 L537.0,231.5 L544.5,229.5 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 Z"/><path class="map-dist inactive-dist" data-district="14" d="M569.5,247.5 L557.5,233.5 L545.5,230.0 L537.0,232.0 L485.5,236.0 L484.0,239.5 L483.0,266.0 L482.0,269.0 L488.5,271.0 L499.5,278.5 L507.0,277.5 L526.5,281.5 L534.5,282.0 L539.0,274.5 L543.0,274.5 L550.5,276.5 L553.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 Z"/><path class="map-dist inactive-dist" data-district="18" d="M214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L299.0,307.5 L313.0,315.5 L330.5,333.5 L351.5,318.5 L368.5,310.5 L355.5,273.0 L355.0,269.0 L316.0,262.0 L312.5,259.5 L312.0,257.0 L310.5,256.0 L278.0,255.0 L275.5,253.5 L264.5,254.0 L244.0,250.0 L231.5,249.0 L216.5,245.0 Z"/><path class="map-dist inactive-dist" data-district="19" d="M431.0,333.0 L421.5,317.5 L414.5,308.5 L416.0,299.0 L403.0,286.0 L393.0,288.0 L389.0,296.0 L379.0,306.0 L351.5,319.0 L331.5,333.5 L331.5,334.5 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L409.0,343.5 L414.0,341.5 L429.0,341.5 Z"/><path class="map-dist inactive-dist" data-district="21" d="M42.5,162.0 L45.5,163.5 L58.0,165.5 L79.0,174.5 L84.0,182.0 L98.5,196.5 L107.5,201.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L216.0,245.0 L217.5,244.5 L226.5,247.5 L244.0,249.5 L251.5,251.5 L257.0,251.5 L264.5,253.5 L275.0,253.5 L281.5,240.0 L281.5,237.5 L283.5,234.0 L287.0,221.5 L288.5,220.0 L301.5,222.0 L304.5,221.5 L304.5,199.0 L303.5,198.0 L289.0,197.5 L286.5,199.0 L247.5,200.0 L246.0,201.0 L231.5,200.0 L217.0,196.0 L198.5,195.0 L182.5,191.0 L128.0,166.0 L107.0,158.0 L91.5,158.0 L77.0,162.0 L60.5,161.0 L52.0,159.0 L43.5,159.0 Z"/></g>
   <path class="map-outer-border" d="M23.0,141.5 L23.5,147.5 L32.5,154.5 L42.5,158.5 L43.0,162.5 L58.0,165.5 L79.0,174.5 L88.0,186.5 L101.5,198.5 L131.5,210.5 L142.0,212.5 L154.0,216.5 L215.5,244.5 L216.0,246.0 L214.0,250.5 L214.0,260.0 L217.0,267.0 L223.5,273.5 L237.5,280.5 L275.0,295.5 L313.0,315.5 L323.0,325.0 L342.0,346.0 L355.5,351.5 L360.0,351.5 L361.5,350.5 L371.0,349.5 L381.5,345.5 L411.5,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L510.0,412.5 L517.5,410.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L513.0,336.5 L519.0,346.0 L532.5,347.5 L547.0,359.0 L548.5,359.0 L557.5,348.5 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L548.0,297.5 L547.5,293.5 L552.0,279.0 L557.0,278.5 L559.0,279.5 L560.5,278.5 L560.5,260.5 L562.0,257.0 L569.5,250.0 L569.5,247.5 L557.5,233.5 L547.0,231.0 L544.5,229.0 L551.5,221.5 L560.0,216.5 L566.0,211.5 L564.5,200.5 L567.0,194.0 L569.0,192.0 L576.5,190.5 L607.0,191.5 L608.5,190.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L627.0,125.0 L616.0,119.0 L602.5,115.0 L597.5,112.0 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L601.0,47.5 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L505.0,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L410.0,64.5 L408.0,66.0 L402.5,65.5 L394.0,70.0 L382.5,69.0 L381.0,68.0 L355.0,68.0 L352.0,71.0 L351.0,78.0 L348.5,83.0 L329.0,88.0 L302.5,93.0 L298.0,95.0 L255.0,105.0 L253.5,103.0 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L41.0,70.5 L32.0,76.0 L30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 Z" fill="none"/>
+  <g><path class="map-dist-wall" data-district="1" d="M405.0,65.5 L407.0,72.0 L411.0,79.5 L411.0,85.0 L409.0,89.0 L410.5,91.5 L416.0,93.5 L426.5,89.0 L429.0,89.0 L431.5,90.5 L446.0,92.5 L451.0,96.5 L454.0,102.0 L460.0,109.0 L465.0,107.5 L472.5,101.5 L481.5,99.5 L500.0,89.5 L504.0,89.5 L518.5,94.0 L525.0,93.5 L538.5,100.0 L550.0,99.5 L554.0,100.5 L574.5,110.5 L586.0,111.5 L587.5,112.5 L597.0,112.5 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L600.0,47.0 L588.5,43.0 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L503.5,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L409.0,65.5 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="4" d="M484.5,159.5 L484.5,161.0 L487.0,162.5 L501.0,162.5 L507.5,164.5 L531.0,167.5 L546.5,171.5 L559.0,172.5 L560.5,173.5 L593.5,178.5 L597.5,181.5 L598.0,188.0 L599.5,191.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L622.5,122.0 L616.0,119.0 L602.5,115.0 L598.0,112.5 L587.5,113.0 L586.0,112.0 L574.5,111.0 L554.0,101.0 L550.0,100.0 L538.5,100.5 L525.0,94.0 L519.5,94.0 L512.5,101.0 L509.0,110.0 L495.5,128.0 L492.0,137.0 L491.0,143.5 L487.0,148.0 L487.0,154.5 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="8" d="M498.5,179.5 L498.5,182.0 L507.0,198.0 L515.0,207.5 L524.0,205.5 L565.0,190.5 L569.0,192.0 L576.5,190.5 L598.5,191.0 L597.0,181.5 L593.5,179.0 L560.5,174.0 L559.0,173.0 L546.5,172.0 L536.0,169.0 L519.5,167.0 L512.0,165.0 L508.0,165.0 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="10" d="M397.5,220.0 L393.0,221.0 L370.0,221.5 L371.0,233.0 L368.5,243.5 L369.0,256.0 L366.5,260.5 L366.5,262.5 L383.5,267.5 L392.0,266.5 L401.5,262.0 L401.5,254.5 L400.5,253.0 L400.5,245.5 L399.5,244.0 L399.5,232.5 L398.5,231.0 L398.5,222.5 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="11" d="M398.0,220.0 L399.0,222.5 L399.0,231.0 L400.0,232.5 L401.0,253.0 L402.0,254.5 L401.5,263.0 L403.0,265.5 L404.0,278.0 L409.5,279.5 L420.0,279.5 L421.5,278.5 L431.0,279.0 L434.5,261.0 L435.5,249.5 L439.5,233.0 L440.5,220.5 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="15" d="M464.0,278.5 L467.0,289.5 L468.0,302.0 L469.0,303.5 L469.0,312.0 L471.0,319.5 L470.5,324.0 L472.0,326.5 L493.0,324.5 L509.0,331.5 L518.0,345.0 L520.0,346.5 L532.5,347.5 L547.0,359.0 L548.5,359.0 L554.5,353.0 L557.5,348.0 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L547.5,297.0 L549.5,285.5 L552.5,278.5 L551.5,277.5 L543.0,275.0 L539.0,275.0 L534.5,282.5 L526.5,282.0 L507.0,278.0 L499.5,279.0 L488.5,271.5 L482.5,270.0 L482.0,274.5 L479.5,277.0 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="16" d="M463.0,278.0 L459.0,279.0 L444.5,279.0 L443.0,280.0 L434.0,280.0 L432.0,279.0 L429.5,280.0 L427.0,279.0 L421.5,279.0 L420.0,280.0 L404.0,279.5 L403.0,285.5 L416.5,299.0 L415.0,308.5 L422.0,317.5 L431.5,333.0 L430.5,341.5 L443.0,340.5 L451.0,336.5 L470.5,323.0 L469.5,313.5 L468.5,312.0 L467.5,295.5 L464.5,280.5 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="17" d="M401.0,263.0 L392.0,267.0 L383.5,268.0 L371.5,265.0 L366.0,262.5 L355.5,269.0 L356.0,273.0 L369.0,310.0 L374.0,308.5 L383.5,301.5 L388.5,296.0 L393.0,287.5 L402.5,285.5 L404.0,278.5 L402.5,273.0 L402.5,265.5 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="20" d="M412.0,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L508.0,411.5 L512.0,412.5 L519.0,409.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L509.0,332.0 L493.0,325.0 L472.0,327.0 L470.0,324.0 L451.0,337.0 L443.0,341.0 L437.5,341.0 L436.0,342.0 L414.0,342.0 Z" transform="translate(0, 4.5)"/><path class="map-dist-wall" data-district="22" d="M30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 L23.0,141.5 L23.0,146.5 L25.5,149.5 L34.5,155.5 L43.0,159.0 L52.0,158.5 L53.5,159.5 L68.0,160.5 L69.5,161.5 L77.0,161.5 L91.5,157.5 L107.0,157.5 L128.0,165.5 L182.5,190.5 L198.5,194.5 L217.0,195.5 L222.5,197.5 L226.0,197.5 L231.5,199.5 L238.0,199.5 L239.5,200.5 L246.0,200.5 L247.5,199.5 L267.0,199.5 L268.5,198.5 L286.5,198.5 L288.5,197.5 L278.5,181.0 L268.5,172.0 L261.5,163.5 L260.5,139.5 L254.5,112.0 L254.5,104.5 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L40.0,71.0 Z" transform="translate(0, 4.5)"/></g>
+  <g><path class="map-dist active-dist" data-district="1" d="M405.0,65.5 L407.0,72.0 L411.0,79.5 L411.0,85.0 L409.0,89.0 L410.5,91.5 L416.0,93.5 L426.5,89.0 L429.0,89.0 L431.5,90.5 L446.0,92.5 L451.0,96.5 L454.0,102.0 L460.0,109.0 L465.0,107.5 L472.5,101.5 L481.5,99.5 L500.0,89.5 L504.0,89.5 L518.5,94.0 L525.0,93.5 L538.5,100.0 L550.0,99.5 L554.0,100.5 L574.5,110.5 L586.0,111.5 L587.5,112.5 L597.0,112.5 L605.5,91.0 L605.5,89.0 L604.0,88.0 L598.5,90.0 L596.0,89.0 L602.5,72.0 L602.5,49.0 L600.0,47.0 L588.5,43.0 L576.0,37.0 L555.5,40.0 L549.0,42.0 L525.0,42.0 L515.5,36.0 L503.5,33.5 L487.0,38.0 L453.0,39.0 L438.5,55.5 L428.5,56.0 L420.0,60.0 L412.0,60.0 L409.0,65.5 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(1)"/><path class="map-dist active-dist" data-district="4" d="M484.5,159.5 L484.5,161.0 L487.0,162.5 L501.0,162.5 L507.5,164.5 L531.0,167.5 L546.5,171.5 L559.0,172.5 L560.5,173.5 L593.5,178.5 L597.5,181.5 L598.0,188.0 L599.5,191.5 L657.5,189.5 L670.5,175.5 L677.5,170.0 L682.5,159.5 L679.0,157.0 L668.5,154.0 L648.5,146.0 L636.0,132.0 L622.5,122.0 L616.0,119.0 L602.5,115.0 L598.0,112.5 L587.5,113.0 L586.0,112.0 L574.5,111.0 L554.0,101.0 L550.0,100.0 L538.5,100.5 L525.0,94.0 L519.5,94.0 L512.5,101.0 L509.0,110.0 L495.5,128.0 L492.0,137.0 L491.0,143.5 L487.0,148.0 L487.0,154.5 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(4)"/><path class="map-dist active-dist" data-district="8" d="M498.5,179.5 L498.5,182.0 L507.0,198.0 L515.0,207.5 L524.0,205.5 L565.0,190.5 L569.0,192.0 L576.5,190.5 L598.5,191.0 L597.0,181.5 L593.5,179.0 L560.5,174.0 L559.0,173.0 L546.5,172.0 L536.0,169.0 L519.5,167.0 L512.0,165.0 L508.0,165.0 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(8)"/><path class="map-dist active-dist" data-district="10" d="M397.5,220.0 L393.0,221.0 L370.0,221.5 L371.0,233.0 L368.5,243.5 L369.0,256.0 L366.5,260.5 L366.5,262.5 L383.5,267.5 L392.0,266.5 L401.5,262.0 L401.5,254.5 L400.5,253.0 L400.5,245.5 L399.5,244.0 L399.5,232.5 L398.5,231.0 L398.5,222.5 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(10)"/><path class="map-dist active-dist" data-district="11" d="M398.0,220.0 L399.0,222.5 L399.0,231.0 L400.0,232.5 L401.0,253.0 L402.0,254.5 L401.5,263.0 L403.0,265.5 L404.0,278.0 L409.5,279.5 L420.0,279.5 L421.5,278.5 L431.0,279.0 L434.5,261.0 L435.5,249.5 L439.5,233.0 L440.5,220.5 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(11)"/><path class="map-dist active-dist" data-district="15" d="M464.0,278.5 L467.0,289.5 L468.0,302.0 L469.0,303.5 L469.0,312.0 L471.0,319.5 L470.5,324.0 L472.0,326.5 L493.0,324.5 L509.0,331.5 L518.0,345.0 L520.0,346.5 L532.5,347.5 L547.0,359.0 L548.5,359.0 L554.5,353.0 L557.5,348.0 L552.5,340.5 L551.5,337.0 L560.5,324.0 L566.5,308.5 L565.5,307.0 L555.0,308.0 L553.5,306.5 L553.5,298.0 L552.5,297.0 L547.5,297.0 L549.5,285.5 L552.5,278.5 L551.5,277.5 L543.0,275.0 L539.0,275.0 L534.5,282.5 L526.5,282.0 L507.0,278.0 L499.5,279.0 L488.5,271.5 L482.5,270.0 L482.0,274.5 L479.5,277.0 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(15)"/><path class="map-dist active-dist" data-district="16" d="M463.0,278.0 L459.0,279.0 L444.5,279.0 L443.0,280.0 L434.0,280.0 L432.0,279.0 L429.5,280.0 L427.0,279.0 L421.5,279.0 L420.0,280.0 L404.0,279.5 L403.0,285.5 L416.5,299.0 L415.0,308.5 L422.0,317.5 L431.5,333.0 L430.5,341.5 L443.0,340.5 L451.0,336.5 L470.5,323.0 L469.5,313.5 L468.5,312.0 L467.5,295.5 L464.5,280.5 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(16)"/><path class="map-dist active-dist" data-district="17" d="M401.0,263.0 L392.0,267.0 L383.5,268.0 L371.5,265.0 L366.0,262.5 L355.5,269.0 L356.0,273.0 L369.0,310.0 L374.0,308.5 L383.5,301.5 L388.5,296.0 L393.0,287.5 L402.5,285.5 L404.0,278.5 L402.5,273.0 L402.5,265.5 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(17)"/><path class="map-dist active-dist" data-district="20" d="M412.0,343.0 L412.0,353.0 L413.0,354.5 L413.0,384.0 L414.5,389.0 L421.0,388.5 L431.5,385.5 L451.5,385.5 L455.5,388.0 L468.5,400.5 L470.0,400.5 L480.5,392.0 L483.5,391.0 L508.0,411.5 L512.0,412.5 L519.0,409.5 L519.5,408.0 L497.5,375.0 L493.5,367.0 L494.5,352.0 L511.0,335.0 L509.0,332.0 L493.0,325.0 L472.0,327.0 L470.0,324.0 L451.0,337.0 L443.0,341.0 L437.5,341.0 L436.0,342.0 L414.0,342.0 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(20)"/><path class="map-dist active-dist" data-district="22" d="M30.0,78.0 L32.0,97.0 L31.0,98.5 L31.0,104.0 L28.0,116.5 L27.0,127.0 L23.0,141.5 L23.0,146.5 L25.5,149.5 L34.5,155.5 L43.0,159.0 L52.0,158.5 L53.5,159.5 L68.0,160.5 L69.5,161.5 L77.0,161.5 L91.5,157.5 L107.0,157.5 L128.0,165.5 L182.5,190.5 L198.5,194.5 L217.0,195.5 L222.5,197.5 L226.0,197.5 L231.5,199.5 L238.0,199.5 L239.5,200.5 L246.0,200.5 L247.5,199.5 L267.0,199.5 L268.5,198.5 L286.5,198.5 L288.5,197.5 L278.5,181.0 L268.5,172.0 L261.5,163.5 L260.5,139.5 L254.5,112.0 L254.5,104.5 L251.5,95.5 L246.0,85.0 L249.5,76.0 L249.5,72.5 L252.0,65.0 L251.5,63.0 L240.5,63.5 L232.5,57.5 L228.5,58.0 L220.5,61.5 L219.5,63.5 L238.0,77.5 L238.0,79.0 L229.5,85.0 L213.5,86.0 L188.0,81.0 L171.0,66.0 L169.0,65.0 L156.0,65.0 L154.0,63.5 L147.0,48.0 L150.0,34.0 L146.0,31.0 L142.0,30.0 L139.0,36.5 L141.0,67.0 L130.5,89.5 L127.5,92.0 L118.5,92.0 L117.0,93.0 L85.5,93.0 L84.0,92.0 L78.5,92.0 L47.0,79.5 L43.0,70.5 L40.0,71.0 Z" transform="translate(0, -2.5)" onclick="selectDistrictOnMap(22)"/></g>
+  <g pointer-events="none"><text class="map-dist-num" x="374.0" y="153.0">۲</text><text class="map-dist-num" x="437.5" y="123.0">۳</text><text class="map-dist-num" x="301.5" y="136.5">۵</text><text class="map-dist-num" x="428.0" y="193.0">۶</text><text class="map-dist-num" x="480.5" y="196.5">۷</text><text class="map-dist-num" x="344.5" y="244.0">۹</text><text class="map-dist-num" x="459.0" y="254.5">۱۲</text><text class="map-dist-num" x="535.0" y="217.0">۱۳</text><text class="map-dist-num" x="522.0" y="256.5">۱۴</text><text class="map-dist-num" x="332.0" y="294.0">۱۸</text><text class="map-dist-num" x="395.5" y="321.5">۱۹</text><text class="map-dist-num" x="258.0" y="226.0">۲۱</text></g>
 </g>
-<g pointer-events="none"><text class="map-dist-num" x="374.0" y="153.0">۲</text><text class="map-dist-num" x="437.5" y="123.0">۳</text><text class="map-dist-num" x="301.5" y="136.5">۵</text><text class="map-dist-num" x="428.0" y="193.0">۶</text><text class="map-dist-num" x="480.5" y="196.5">۷</text><text class="map-dist-num" x="344.5" y="244.0">۹</text><text class="map-dist-num" x="459.0" y="254.5">۱۲</text><text class="map-dist-num" x="535.0" y="217.0">۱۳</text><text class="map-dist-num" x="522.0" y="256.5">۱۴</text><text class="map-dist-num" x="332.0" y="294.0">۱۸</text><text class="map-dist-num" x="395.5" y="321.5">۱۹</text><text class="map-dist-num" x="258.0" y="226.0">۲۱</text></g>
-<g class="map-compass" transform="translate(674, 38)" pointer-events="none">
-  <circle cx="0" cy="0" r="17" fill="rgba(255,255,255,0.86)" stroke="rgba(148,163,184,0.38)" stroke-width="1"/>
+<g class="map-compass" transform="translate(674, 36)" pointer-events="none">
+  <circle cx="0" cy="0" r="17" fill="rgba(255,255,255,0.88)" stroke="rgba(148,163,184,0.38)" stroke-width="1"/>
   <path d="M0,-10 L3.6,2 L0,-1 L-3.6,2 Z" fill="#EF2935"/>
   <path d="M0,10 L3.6,2 L0,5 L-3.6,2 Z" fill="#94A3B8"/>
 </g>
@@ -1873,16 +2087,18 @@ function renderMaps(){
     ${activeLabel}
   </svg>`;
 
-  const sorted = [...listCenters].sort((a,b) => a.region - b.region || a.name.localeCompare(b.name,"fa"));
-  $("#mapList").innerHTML = sorted.map(c => `<button type="button" class="map-point ${c.id === selectedMapId ? "active" : ""}" onclick="selectMapCenter('${c.id}')">
-    <span class="num">${fa(c.region)}</span>
-    <span><strong>${esc(c.name)}</strong><small>${fa(c.inventory.length)} امکان اردویی</small></span>
-  </button>`).join("");
+  if(activeC){
+    mapBox.querySelectorAll(`[data-district="${activeC.region}"]`).forEach(el => el.classList.add("is-selected"));
+  }
+
+
 
   renderMapSelected(activeC);
 }
 
 function selectMapCenter(id){
+  stopMapTour();
+  if(id !== selectedMapId) prevMapId = selectedMapId;
   selectedMapId = id;
   renderMaps();
 }
@@ -1895,20 +2111,37 @@ function renderMapSelected(c){
   }
   const links = providerLinks(c);
   const ph = bestPhone(c);
+  const hasExplicitCap = /\d/.test(toEnDigits(c.capacity));
   box.innerHTML = `
     <div class="map-selected-head">
       <strong>${esc(c.name)}</strong>
       <span class="badge badge-region">منطقه ${fa(c.region)}</span>
     </div>
-    <p>${esc(c.address)}</p>
-    <div class="map-route-grid">
-      <a class="btn btn-blue btn-sm" href="${esc(links.google)}" target="_blank" rel="noopener">گوگل‌مپ ↗</a>
-      <a class="btn btn-call btn-sm" href="${esc(links.neshan)}" target="_blank" rel="noopener">نشان ↗</a>
-      <a class="btn btn-orange btn-sm" href="${esc(links.balad)}" target="_blank" rel="noopener">بلد ↗</a>
+    <div class="map-selected-meta">
+      <span class="badge badge-type">${fa(c.inventory.length)} امکان اردویی</span>
+      ${hasExplicitCap ? `<span class="badge badge-cap">${esc(c.capacity)}</span>` : ""}
     </div>
-    <div class="map-main-grid">
-      ${ph ? `<a class="btn btn-call btn-sm" href="tel:${ph.num}">${ph.label}</a>` : `<span class="badge badge-warn">تماس ثبت نشده</span>`}
-      <button type="button" class="btn btn-primary btn-sm" onclick="openCenter('${c.id}')">مشاهده جزئیات ←</button>
+    <div class="card-highlights">${cardHighlights(c)}</div>
+    <div class="map-selected-addr">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>${esc(c.address)}</span>
+    </div>
+    <div class="map-selected-bottom">
+      <div class="map-route-section">
+        <span class="map-section-tag">مسیریابی روی نقشه:</span>
+        <div class="map-route-grid">
+          <a class="btn btn-route-g btn-sm" href="${esc(links.google)}" target="_blank" rel="noopener">گوگل‌مپ ↗</a>
+          <a class="btn btn-route-n btn-sm" href="${esc(links.neshan)}" target="_blank" rel="noopener">نشان ↗</a>
+          <a class="btn btn-route-b btn-sm" href="${esc(links.balad)}" target="_blank" rel="noopener">بلد ↗</a>
+        </div>
+      </div>
+      <div class="map-actions-section">
+        <span class="map-section-tag">هماهنگی و اطلاعات مرکز:</span>
+        <div class="map-main-grid">
+          ${ph ? `<a class="btn btn-call btn-sm" href="tel:${ph.num}">${ph.label}</a>` : `<span class="badge badge-warn">تماس ثبت نشده</span>`}
+          <button type="button" class="btn btn-primary btn-sm" onclick="openCenter('${c.id}')">مشاهده جزئیات ←</button>
+        </div>
+      </div>
     </div>`;
 }
 
@@ -1964,6 +2197,7 @@ function renderDetail(id){
   activeCenterId = id;
   ["centers","maps","compare"].forEach(t => $("#" + t + "Tab").classList.add("hide"));
   $("#detailTab").classList.remove("hide");
+  if($("#footerExportAllBtn")) $("#footerExportAllBtn").classList.add("hide");
   document.querySelectorAll(".nav button").forEach(b => { b.classList.remove("active"); b.removeAttribute("aria-current"); });
 
   const backLabels = { centers:"→ بازگشت به فهرست مراکز", maps:"→ بازگشت به نقشه تهران", compare:"→ بازگشت به جدول مقایسه" };
