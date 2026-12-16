@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#EF2935">
-<title>خانه اردو | سامانه جامع و ساده معرفی مراکز اردویی تهران</title>
+<title>خانه اردو (وی ۱۷) | سامانه جامع معرفی مراکز اردویی تهران</title>
 <meta name="description" content="جست‌وجو، نقشه، تماس مستقیم و مقایسه ۱۲ مرکز اردویی خانه اردو در تهران.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='15' rx='3' fill='%23EF2935'/%3E%3Crect x='17' width='15' height='15' rx='3' fill='%23F39200'/%3E%3Crect y='17' width='15' height='15' rx='3' fill='%2308A8DF'/%3E%3Crect x='17' y='17' width='15' height='15' rx='3' fill='%2316A45A'/%3E%3C/svg%3E">
 <script>
@@ -1407,7 +1407,7 @@ dialog#guide::backdrop{background:rgba(7,13,25,.66);backdrop-filter:blur(6px)}
   <div class="footer-line"></div>
   <div class="footer-inner">
     <div class="footer-note">
-      <strong>خانه اردو</strong> | بانک معرفی، مسیریابی و مقایسه مراکز اردویی تهران — هماهنگی نهایی پیش از رزرو ضروری است.
+      <strong>خانه اردو</strong> <span class="badge badge-region" style="margin-inline:4px;font-size:.74rem;padding:2px 9px">وی ۱۷</span> | بانک معرفی، مسیریابی و مقایسه مراکز اردویی تهران — هماهنگی نهایی پیش از رزرو ضروری است.
     </div>
     <button id="footerExportAllBtn" class="btn btn-soft btn-sm hide" onclick="exportAll()">دانلود / چاپ PDF کل ۱۲ مرکز</button>
   </div>
@@ -1733,7 +1733,6 @@ function centerCardHTML(c){
     <div class="card-top">
       <div class="card-badges">
         <span class="badge badge-region">منطقه ${fa(c.region)}</span>
-        <span class="badge badge-type">${esc(c.type)}</span>
         ${hasExplicitCap ? `<span class="badge badge-cap">${esc(c.capacity)}</span>` : ""}
       </div>
       <button type="button" class="compare-mini ${isComp ? "active" : ""}" data-compare-btn="${c.id}" aria-pressed="${isComp}" onclick="event.stopPropagation();toggleCompare('${c.id}')">
@@ -2241,7 +2240,6 @@ function renderDetail(id){
       <div class="detail-hero-top">
         <div class="card-badges">
           <span class="badge badge-region">منطقه ${fa(c.region)} تهران</span>
-          <span class="badge badge-type">${esc(c.type)}</span>
           <span class="badge badge-cap">ظرفیت: ${esc(c.capacity)}</span>
           <span class="badge badge-type">${fa(c.inventory.length)} امکان اردویی</span>
         </div>
